@@ -25,7 +25,13 @@ function sortedQueryString(query?: Record<string, string | number | undefined>) 
   if (!query) return "";
   const entries = Object.entries(query).filter(([, v]) => v !== undefined) as [string, string | number][];
   entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-  return entries.map(([k, v]) => `${k}=${String(v)}`).join("&");
+  // Must percent-encode here (not just leave it to fetch()'s URL parser) —
+  // the signature is computed over this exact string, and it has to match
+  // the bytes that actually go over the wire. Any value with a space or
+  // non-ASCII character (Vietnamese category names, search text) would
+  // otherwise be signed unencoded but transmitted encoded, breaking the
+  // signature on the backend's end.
+  return entries.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`).join("&");
 }
 
 function sign(method: string, path: string, query: string, timestamp: string, nonce: string, bodyRaw: string) {
