@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TramTaiLieu247 — Hệ Thống Nhận Diện Thương Hiệu & Giao Diện Website</title>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cobalt: {
+                            900: '#1E3A8A',
+                            600: '#2563EB',
+                            500: '#3B82F6',
+                        },
+                        solar: {
+                            500: '#F59E0B',
+                            400: '#FBBF24',
+                        },
+                        mint: {
+                            600: '#0D9488',
+                            500: '#14B8A6',
+                        },
+                        slateink: '#0F172A',
+                        crisppaper: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-crisppaper text-slate-800 dark:bg-slateink dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-cobalt-600 selection:text-white">
+
+    <!-- Toast Notification Container (Thay thế alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Top Switcher Bar: Chuyển đổi nhanh giữa Brand Kit & Live Website -->
+    <div class="sticky top-0 z-40 bg-slateink/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex h-2.5 w-2.5 rounded-full bg-solar-500 animate-pulse"></span>
+                <span class="font-display font-bold text-sm sm:text-base tracking-tight">TramTaiLieu<span class="text-solar-500">247</span> <span class="hidden md:inline text-slate-400 font-normal text-xs ml-1">| Brand System & Live UI</span></span>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700">
+                <a href="#brand-identity" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:bg-slate-700/70 transition">
+                    1. Brand Guidelines & SVG
+                </a>
+                <a href="#live-website" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-cobalt-600 text-white shadow-sm hover:bg-cobalt-500 transition">
+                    2. Giao Diện Website
+                </a>
+            </div>
+
+            <!-- Dark/Light Mode Toggle -->
+            <button id="theme-toggle" onclick="toggleDarkMode()" aria-label="Chuyển đổi giao diện Sáng/Tối" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-solar-400 border border-slate-700 transition flex items-center gap-1.5 text-xs font-medium">
+                <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                <span class="hidden sm:inline" id="theme-label">Nền Tối</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PHẦN 1: BRAND GUIDELINES & IDENTITY SYSTEM (TRAMTAILIEU247)           -->
+    <!-- ===================================================================== -->
+    <section id="brand-identity" class="py-12 sm:py-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Intro -->
+            <div class="max-w-3xl mb-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-cobalt-600 dark:text-blue-400 text-xs font-mono font-bold uppercase tracking-wider mb-4">
+                    PHẦN 01 • HỆ THỐNG NHẬN DIỆN THƯƠNG HIỆU
+                </div>
+                <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+                    TramTaiLieu<span class="text-cobalt-600 dark:text-blue-400">247</span> — <span class="text-solar-500">Trạm Dừng Tri Thức Không Ngủ</span>
+                </h1>
+                <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Khác biệt hoàn toàn với các kho lưu trữ rời rạc, <strong>TramTaiLieu247</strong> định vị là một <em>Trạm trung chuyển tri thức tốc độ cao (Knowledge Transit Hub)</em>: kết hợp biểu tượng mái trạm hiện đại chữ <strong>T</strong>, nếp gấp trang tài liệu số và vòng lặp vận hành <strong>24/7</strong> không gián đoạn.
+                </p>
+            </div>
+
+            <!-- 1.1 HỆ THỐNG LOGO VECTOR SVG -->
+            <div class="mb-14">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">1.1 Hệ Thống Logo Vector (SVG Chuẩn In Ấn & Web)</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Nhấn tải trực tiếp tệp <code class="font-mono text-cobalt-600 dark:text-blue-400">.svg</code> hoặc sao chép mã nguồn vector để sử dụng ngay.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Logo Chính (Primary Light Background) -->
+                    <div class="lg:col-span-5 bg-crisppaper border border-slate-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 bg-slate-200/70 px-2.5 py-1 rounded-md">Primary Logo • Nền Sáng</span>
+                            <span class="text-xs text-slate-400">Tỉ lệ chuẩn 4:1</span>
+                        </div>
+                        <div class="my-6 flex items-center justify-center p-6 bg-white rounded-xl border border-slate-100 shadow-inner">
+                            <!-- SVG LOGO CHÍNH (LIGHT) -->
+                            <svg id="svg-logo-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" width="320" height="78" class="max-w-full h-auto">
+                                <defs>
+                                    <linearGradient id="ttl-grad-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#1E3A8A"/>
+                                        <stop offset="100%" stop-color="#2563EB"/>
+                                    </linearGradient>
+                                    <linearGradient id="ttl-grad-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#F59E0B"/>
+                                        <stop offset="100%" stop-color="#FBBF24"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Icon Khối Trạm Tài Liệu -->
+                                <rect x="6" y="8" width="72" height="72" rx="18" fill="url(#ttl-grad-blue)"/>
+                                <!-- Mái trạm cách điệu chữ T + Trang giấy -->
+                                <path d="M22 26 H62 L56 35 H46.5 V62 H37.5 V35 H28 Z" fill="#FFFFFF"/>
+                                <!-- Dấu góc tài liệu & Nhịp sóng 24/7 màu Solar Gold -->
+                                <circle cx="62" cy="24" r="6" fill="url(#ttl-grad-gold)"/>
+                                <path d="M24 55 C30 63, 54 63, 60 53" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                                <!-- Wordmark -->
+                                <text x="92" y="49" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="27" fill="#0F172A" letter-spacing="-0.6">TramTaiLieu</text>
+                                <!-- Badge 247 -->
+                                <rect x="256" y="24" width="66" height="32" rx="10" fill="url(#ttl-grad-gold)"/>
+                                <text x="289" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="19" fill="#0F172A">247</text>
+                                <!-- Tagline nhỏ -->
+                                <text x="93" y="69" font-family="'Inter', sans-serif" font-weight="600" font-size="10.5" fill="#64748B" letter-spacing="1.8">TRẠM TRI THỨC SỐ KHÔNG NGỦ</text>
+                            </svg>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <button onclick="downloadSVG('svg-logo-primary', 'TramTaiLieu247-Logo-Primary.svg')" class="flex-1 py-2.5 px-3 rounded-xl bg-cobalt-600 hover:bg-cobalt-900 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                Tải file .SVG
+                            </button>
+                            <button onclick="copySVGCode('svg-logo-primary', 'Logo Chính')" class="py-2.5 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold transition">
+                                Copy Code
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Logo Nền Tối (Dark Mode Variant) -->
+                    <div class="lg:col-span-5 bg-slateink border border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-solar-400 bg-slate-800 px-2.5 py-1 rounded-md">Dark Mode Variant • Nền Tối</span>
+                            <span class="text-xs text-slate-400">Tương phản cao</span>
+                        </div>
+                        <div class="my-6 flex items-center justify-center p-6 bg-slate-900/90 rounded-xl border border-slate-800">
+                            <!-- SVG LOGO NỀN TỐI (DARK) -->
+                            <svg id="svg-logo-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" width="320" height="78" class="max-w-full h-auto">
+                                <defs>
+                                    <linearGradient id="ttl-grad-blue-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#2563EB"/>
+                                        <stop offset="100%" stop-color="#3B82F6"/>
+                                    </linearGradient>
+                                    <linearGradient id="ttl-grad-gold-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#F59E0B"/>
+                                        <stop offset="100%" stop-color="#FBBF24"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="6" y="8" width="72" height="72" rx="18" fill="url(#ttl-grad-blue-dark)"/>
+                                <path d="M22 26 H62 L56 35 H46.5 V62 H37.5 V35 H28 Z" fill="#FFFFFF"/>
+                                <circle cx="62" cy="24" r="6" fill="url(#ttl-grad-gold-dark)"/>
+                                <path d="M24 55 C30 63, 54 63, 60 53" stroke="#2DD4BF" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                                <text x="92" y="49" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="27" fill="#F8FAFC" letter-spacing="-0.6">TramTaiLieu</text>
+                                <rect x="256" y="24" width="66" height="32" rx="10" fill="url(#ttl-grad-gold-dark)"/>
+                                <text x="289" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="19" fill="#0F172A">247</text>
+                                <text x="93" y="69" font-family="'Inter', sans-serif" font-weight="600" font-size="10.5" fill="#94A3B8" letter-spacing="1.8">TRẠM TRI THỨC SỐ KHÔNG NGỦ</text>
+                            </svg>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <button onclick="downloadSVG('svg-logo-dark', 'TramTaiLieu247-Logo-Dark.svg')" class="flex-1 py-2.5 px-3 rounded-xl bg-solar-500 hover:bg-solar-400 text-slateink text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                Tải file .SVG
+                            </button>
+                            <button onclick="copySVGCode('svg-logo-dark', 'Logo Nền Tối')" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
+                                Copy Code
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- App Icon / Favicon -->
+                    <div class="lg:col-span-2 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 flex flex-col justify-between">
+                        <div class="text-center">
+                            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">App Icon</span>
+                        </div>
+                        <div class="my-4 flex flex-col items-center justify-center gap-2">
+                            <svg id="svg-logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="84" height="84" class="drop-shadow-md">
+                                <defs>
+                                    <linearGradient id="icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#1E3A8A"/>
+                                        <stop offset="100%" stop-color="#2563EB"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="4" y="4" width="88" height="88" rx="24" fill="url(#icon-grad)"/>
+                                <path d="M24 28 H72 L65 39 H53.5 V70 H42.5 V39 H31 Z" fill="#FFFFFF"/>
+                                <circle cx="72" cy="25" r="8" fill="#F59E0B"/>
+                                <path d="M26 62 C34 72, 62 72, 70 60" stroke="#14B8A6" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                            </svg>
+                            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">Favicon 96x96</span>
+                        </div>
+                        <button onclick="downloadSVG('svg-logo-icon', 'TramTaiLieu247-AppIcon.svg')" class="w-full py-2.5 px-3 rounded-xl bg-mint-600 hover:bg-mint-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            Tải Icon
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.2 BANNER THƯƠNG HIỆU SVG (1200x400) -->
+            <div class="mb-14">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">1.2 Cover Banner Vector (1200 × 400px)</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Thiết kế đồ họa chuẩn Facebook Cover, Youtube Banner & Hero Website với các biểu tượng định dạng tài liệu.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="downloadSVG('svg-brand-banner', 'TramTaiLieu247-Cover-Banner-1200x400.svg')" class="px-4 py-2.5 rounded-xl bg-cobalt-600 hover:bg-cobalt-900 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            Tải Banner SVG (1200x400)
+                        </button>
+                        <button onclick="copySVGCode('svg-brand-banner', 'Cover Banner 1200x400')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold transition">
+                            Copy Mã SVG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Khung hiển thị Banner SVG -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-xl bg-slateink">
+                    <svg id="svg-brand-banner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" class="w-full h-auto block">
+                        <defs>
+                            <linearGradient id="bn-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0F172A"/>
+                                <stop offset="55%" stop-color="#1E3A8A"/>
+                                <stop offset="100%" stop-color="#172554"/>
+                            </linearGradient>
+                            <linearGradient id="bn-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#F59E0B"/>
+                                <stop offset="100%" stop-color="#FBBF24"/>
+                            </linearGradient>
+                            <linearGradient id="bn-mint" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0D9488"/>
+                                <stop offset="100%" stop-color="#14B8A6"/>
+                            </linearGradient>
+                            <pattern id="bn-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#3B82F6" stroke-opacity="0.14" stroke-width="1"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- Nền chính -->
+                        <rect width="1200" height="400" fill="url(#bn-bg)"/>
+                        <rect width="1200" height="400" fill="url(#bn-grid)"/>
+
+                        <!-- Vòng sáng trang trí -->
+                        <circle cx="960" cy="200" r="240" fill="#2563EB" fill-opacity="0.18"/>
+                        <circle cx="960" cy="200" r="165" stroke="#3B82F6" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="8 8" fill="none"/>
+                        <circle cx="120" cy="360" r="140" fill="#0D9488" fill-opacity="0.15"/>
+
+                        <!-- Đường ray kết nối trạm (Station Tracks) -->
+                        <path d="M 0 345 H 740 L 790 295 H 1200" stroke="#F59E0B" stroke-width="3" stroke-opacity="0.7" fill="none"/>
+                        <path d="M 0 356 H 748 L 798 306 H 1200" stroke="#14B8A6" stroke-width="2" stroke-opacity="0.5" fill="none"/>
+
+                        <!-- Nhóm Nội Dung Trái -->
+                        <g transform="translate(72, 68)">
+                            <!-- Logo Mark -->
+                            <rect x="0" y="0" width="64" height="64" rx="16" fill="#2563EB"/>
+                            <path d="M14 16 H50 L45 24 H36.5 V48 H27.5 V24 H19 Z" fill="#FFFFFF"/>
+                            <circle cx="50" cy="14" r="5.5" fill="#F59E0B"/>
+                            <path d="M16 42 C22 49, 42 49, 48 40" stroke="#14B8A6" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+                            <!-- Brand Name -->
+                            <text x="80" y="34" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="30" fill="#FFFFFF" letter-spacing="-0.5">TramTaiLieu</text>
+                            <rect x="262" y="8" width="68" height="32" rx="10" fill="url(#bn-gold)"/>
+                            <text x="296" y="30" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="19" fill="#0F172A">247</text>
+                            <text x="81" y="54" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="12" fill="#93C5FD" letter-spacing="1.5">TRAMTAILIEU247.VN</text>
+
+                            <!-- Slogan Chính -->
+                            <text x="0" y="128" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="44" fill="#FFFFFF" letter-spacing="-1">
+                                Kho Tri Thức Mở
+                            </text>
+                            <text x="0" y="180" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="44" fill="url(#bn-gold)" letter-spacing="-1">
+                                Sẵn Sàng 24/7
+                            </text>
+
+                            <!-- Mô tả phụ -->
+                            <text x="0" y="222" font-family="'Inter', sans-serif" font-weight="400" font-size="17" fill="#CBD5E1">
+                                Giáo trình đại học • Đề thi • Biểu mẫu hành chính • Slide &amp; Ebook chuẩn hóa
+                            </text>
+
+                            <!-- Pill Badges -->
+                            <g transform="translate(0, 245)">
+                                <rect x="0" y="0" width="168" height="34" rx="17" fill="#1E293B" stroke="#334155"/>
+                                <circle cx="18" cy="17" r="5" fill="#14B8A6"/>
+                                <text x="32" y="22" font-family="'Inter', sans-serif" font-weight="600" font-size="13" fill="#F8FAFC">50,000+ Tài Liệu Số</text>
+
+                                <rect x="182" y="0" width="162" height="34" rx="17" fill="#1E293B" stroke="#334155"/>
+                                <circle cx="200" cy="17" r="5" fill="#F59E0B"/>
+                                <text x="214" y="22" font-family="'Inter', sans-serif" font-weight="600" font-size="13" fill="#F8FAFC">Tải Nhanh Không Chờ</text>
+                            </g>
+                        </g>
+
+                        <!-- Nhóm Đồ Họa Thẻ Tài Liệu Bên Phải -->
+                        <g transform="translate(760, 55)">
+                            <!-- Thẻ trung tâm (PDF) -->
+                            <g transform="translate(105, 35)">
+                                <rect x="0" y="0" width="170" height="215" rx="20" fill="#1E293B" stroke="#3B82F6" stroke-width="2"/>
+                                <rect x="20" y="22" width="64" height="26" rx="8" fill="#EF4444"/>
+                                <text x="52" y="40" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="13" fill="#FFFFFF">PDF</text>
+                                <rect x="20" y="64" width="130" height="12" rx="6" fill="#475569"/>
+                                <rect x="20" y="86" width="105" height="10" rx="5" fill="#334155"/>
+                                <rect x="20" y="106" width="120" height="10" rx="5" fill="#334155"/>
+                                <!-- Nút Download minh họa -->
+                                <rect x="20" y="152" width="130" height="38" rx="12" fill="url(#bn-gold)"/>
+                                <text x="85" y="176" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="700" font-size="13" fill="#0F172A">TẢI NGAY 24/7</text>
+                            </g>
+
+                            <!-- Badge DOCX nổi góc trên trái -->
+                            <g transform="translate(15, 20)">
+                                <rect x="0" y="0" width="110" height="62" rx="14" fill="#0F172A" stroke="#2563EB" stroke-width="1.5"/>
+                                <rect x="12" y="12" width="46" height="20" rx="6" fill="#2563EB"/>
+                                <text x="35" y="26" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" fill="#FFFFFF">DOCX</text>
+                                <text x="12" y="49" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Biểu mẫu chuẩn</text>
+                            </g>
+
+                            <!-- Badge XLSX nổi góc dưới trái -->
+                            <g transform="translate(0, 185)">
+                                <rect x="0" y="0" width="116" height="62" rx="14" fill="#0F172A" stroke="#10B981" stroke-width="1.5"/>
+                                <rect x="12" y="12" width="46" height="20" rx="6" fill="#10B981"/>
+                                <text x="35" y="26" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" fill="#FFFFFF">XLSX</text>
+                                <text x="12" y="49" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Bảng tính &amp; KPI</text>
+                            </g>
+
+                            <!-- Badge PPTX nổi góc phải -->
+                            <g transform="translate(260, 115)">
+                                <rect x="0" y="0" width="112" height="62" rx="14" fill="#0F172A" stroke="#F97316" stroke-width="1.5"/>
+                                <rect x="12" y="12" width="46" height="20" rx="6" fill="#F97316"/>
+                                <text x="35" y="26" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="11" fill="#FFFFFF">PPTX</text>
+                                <text x="12" y="49" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Slide thuyết trình</text>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- 1.3 BẢNG MÀU THƯƠNG HIỆU & TYPOGRAPHY -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Bảng màu Click-to-Copy -->
+                <div class="lg:col-span-7">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2">1.3 Bảng Màu Thương Hiệu (Click để Copy HEX)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Hệ màu cân bằng giữa sự tin cậy học thuật (Cobalt) và năng lượng tốc độ cao (Solar Gold & Cyber Mint).</p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <!-- Color 1 -->
+                        <button onclick="copyHex('#1E3A8A', 'Deep Cobalt')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition">
+                            <div class="h-20 w-full bg-[#1E3A8A] flex items-end p-3">
+                                <span class="text-[11px] font-mono text-white/90 bg-black/25 px-2 py-0.5 rounded">Primary Dark</span>
+                            </div>
+                            <div class="p-3">
+                                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Deep Cobalt</div>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-mono text-xs text-slate-500 dark:text-slate-400">#1E3A8A</span>
+                                    <span class="text-[11px] text-cobalt-600 dark:text-blue-400 font-medium group-hover:underline">Copy</span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Color 2 -->
+                        <button onclick="copyHex('#2563EB', 'Electric Indigo')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition">
+                            <div class="h-20 w-full bg-[#2563EB] flex items-end p-3">
+                                <span class="text-[11px] font-mono text-white/90 bg-black/25 px-2 py-0.5 rounded">Primary Brand</span>
+                            </div>
+                            <div class="p-3">
+                                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Electric Indigo</div>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-mono text-xs text-slate-500 dark:text-slate-400">#2563EB</span>
+                                    <span class="text-[11px] text-cobalt-600 dark:text-blue-400 font-medium group-hover:underline">Copy</span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Color 3 -->
+                        <button onclick="copyHex('#F59E0B', 'Solar Gold')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition">
+                            <div class="h-20 w-full bg-[#F59E0B] flex items-end p-3">
+                                <span class="text-[11px] font-mono text-slate-900 font-bold bg-white/40 px-2 py-0.5 rounded">Accent 24/7</span>
+                            </div>
+                            <div class="p-3">
+                                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Solar Gold</div>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-mono text-xs text-slate-500 dark:text-slate-400">#F59E0B</span>
+                                    <span class="text-[11px] text-cobalt-600 dark:text-blue-400 font-medium group-hover:underline">Copy</span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Color 4 -->
+                        <button onclick="copyHex('#0D9488', 'Cyber Mint')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition">
+                            <div class="h-20 w-full bg-[#0D9488] flex items-end p-3">
+                                <span class="text-[11px] font-mono text-white/90 bg-black/25 px-2 py-0.5 rounded">Speed & Open</span>
+                            </div>
+                            <div class="p-3">
+                                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Cyber Mint</div>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-mono text-xs text-slate-500 dark:text-slate-400">#0D9488</span>
+                                    <span class="text-[11px] text-cobalt-600 dark:text-blue-400 font-medium group-hover:underline">Copy</span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Color 5 -->
+                        <button onclick="copyHex('#0F172A', 'Slate Ink')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition">
+                            <div class="h-20 w-full bg-[#0F172A] flex items-end p-3">
+                                <span class="text-[11px] font-mono text-white/90 bg-white/10 px-2 py-0.5 rounded">Dark Surface</span>
+                            </div>
+                            <div class="p-3">
+                                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Slate Ink</div>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-mono text-xs text-slate-500 dark:text-slate-400">#0F172A</span>
+                                    <span class="text-[11px] text-cobalt-600 dark:text-blue-400 font-medium group-hover:underline">Copy</span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Color 6 -->
+                        <button onclick="copyHex('#F8FAFC', 'Crisp Paper')" class="group text-left rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition">
+                            <div class="h-20 w-full bg-[#F8FAFC] border-b border-slate-200 flex items-end p-3">
+                                <span class="text-[11px] font-mono text-slate-700 bg-slate-200/80 px-2 py-0.5 rounded">Light Surface</span>
+                            </div>
+                            <div class="p-3">
+                                <div class="font-display font-bold text-sm text-slate-900 dark:text-white">Crisp Paper</div>
+                                <div class="flex items-center justify-between mt-1">
+                                    <span class="font-mono text-xs text-slate-500 dark:text-slate-400">#F8FAFC</span>
+                                    <span class="text-[11px] text-cobalt-600 dark:text-blue-400 font-medium group-hover:underline">Copy</span>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Typography System -->
+                <div class="lg:col-span-5">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2">1.4 Hệ Thống Kiểu Chữ (Typography)</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Tối ưu hiển thị dấu tiếng Việt rõ nét trên mọi kích thước màn hình.</p>
+
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-2xl bg-crisppaper dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                            <div class="flex items-center justify-between text-xs text-cobalt-600 dark:text-blue-400 font-mono font-semibold mb-1">
+                                <span>DISPLAY & HEADINGS</span>
+                                <span>Plus Jakarta Sans (700/800)</span>
+                            </div>
+                            <p class="font-display text-xl font-extrabold text-slate-900 dark:text-white">Trạm Dừng Tri Thức Không Ngủ</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-crisppaper dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                            <div class="flex items-center justify-between text-xs text-mint-600 dark:text-teal-400 font-mono font-semibold mb-1">
+                                <span>BODY & UI INTERFACE</span>
+                                <span>Inter (400/500/600)</span>
+                            </div>
+                            <p class="font-sans text-sm text-slate-700 dark:text-slate-300 leading-relaxed">Hệ thống phân loại giáo trình, biểu mẫu hành chính và tài liệu chuyên ngành trực quan, dễ đọc.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-crisppaper dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                            <div class="flex items-center justify-between text-xs text-solar-500 font-mono font-semibold mb-1">
+                                <span>METADATA & FILE FORMATS</span>
+                                <span>JetBrains Mono (500/700)</span>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mt-1.5 font-mono text-xs">
+                                <span class="px-2 py-1 rounded bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 font-bold">PDF • 14.2 MB</span>
+                                <span class="px-2 py-1 rounded bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 font-bold">DOCX • 2.8 MB</span>
+                                <span class="px-2 py-1 rounded bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 font-bold">XLSX • 5.1 MB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PHẦN 2: LIVE WEBSITE UI PROTOTYPE (TRAMTAILIEU247.VN)                 -->
+    <!-- ===================================================================== -->
+    <div id="live-website" class="pt-6">
+        <!-- Divider Banner -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 text-xs font-mono font-bold uppercase tracking-wider">
+                PHẦN 02 • LIVE WEBSITE UI PROTOTYPE (TƯƠNG TÁC THỰC TẾ)
+            </div>
+        </div>
+
+        <!-- WEBSITE HEADER -->
+        <header class="bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20 gap-4">
+                    <!-- Brand Logo -->
+                    <a href="#live-website" class="flex items-center gap-2.5 shrink-0 group">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="w-10 h-10 transition-transform group-hover:scale-105">
+                            <rect x="4" y="4" width="72" height="72" rx="18" fill="#2563EB"/>
+                            <path d="M20 24 H60 L54 33 H44.5 V60 H35.5 V33 H26 Z" fill="#FFFFFF"/>
+                            <circle cx="60" cy="22" r="6" fill="#F59E0B"/>
+                            <path d="M22 53 C28 61, 52 61, 58 51" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                        </svg>
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-display font-extrabold text-xl text-slate-900 dark:text-white tracking-tight">TramTaiLieu</span>
+                                <span class="px-1.5 py-0.5 rounded-md bg-solar-500 text-slateink font-mono font-extrabold text-xs">247</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">Trạm Tri Thức Số 24/7</p>
+                        </div>
+                    </a>
+
+                    <!-- Header Compact Search (Desktop) -->
+                    <div class="hidden lg:flex flex-1 max-w-md mx-4">
+                        <div class="relative w-full">
+                            <input type="text" id="header-search-input" oninput="syncSearch(this.value)" placeholder="Tìm nhanh giáo trình, biểu mẫu, đề thi..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600 dark:text-white">
+                            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Links -->
+                    <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <button onclick="filterByCategory('Giáo trình & Đề thi')" class="hover:text-cobalt-600 dark:hover:text-blue-400 transition">Giáo trình</button>
+                        <button onclick="filterByCategory('Biểu mẫu Hành chính')" class="hover:text-cobalt-600 dark:hover:text-blue-400 transition">Biểu mẫu</button>
+                        <button onclick="filterByCategory('Tài nguyên Thiết kế')" class="hover:text-cobalt-600 dark:hover:text-blue-400 transition">Thiết kế</button>
+                        <button onclick="filterByCategory('Mẫu Slide & Excel')" class="hover:text-cobalt-600 dark:hover:text-blue-400 transition">Slide & Excel</button>
+                    </nav>
+
+                    <!-- Action Buttons -->
+                    <div class="flex items-center gap-2.5">
+                        <button onclick="openUploadModal()" class="px-3.5 py-2.5 rounded-xl bg-cobalt-600 hover:bg-cobalt-900 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            <span>Tải lên tài liệu</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-slateink via-cobalt-900 to-slate-900 text-white py-14 sm:py-20">
+            <!-- Họa tiết lưới nền -->
+            <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#60A5FA 1px, transparent 1px); background-size: 28px 28px;"></div>
+            
+            <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-solar-400 text-xs font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-mint-500 animate-ping"></span>
+                    Hệ thống trạm trung chuyển tài liệu số mở cửa 24/7
+                </div>
+
+                <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                    Tìm Kiếm & Tải Tài Liệu Chuẩn <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-solar-400 via-amber-300 to-teal-300">Chỉ Trong Một Chạm</span>
+                </h2>
+
+                <p class="mt-4 max-w-2xl mx-auto text-slate-300 text-base sm:text-lg">
+                    Truy cập tức thì hơn 50.000+ giáo trình, đề thi có đáp án, biểu mẫu hành chính, mẫu hợp đồng, template Excel & Slide thuyết trình chất lượng cao.
+                </p>
+
+                <!-- Central Search Box -->
+                <div class="mt-8 max-w-3xl mx-auto">
+                    <div class="flex flex-col sm:flex-row items-stretch bg-white dark:bg-slate-900 p-2 rounded-2xl shadow-2xl border border-white/20 gap-2">
+                        <div class="relative flex-1 flex items-center">
+                            <svg class="w-5 h-5 text-slate-400 ml-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            <input type="text" id="hero-search-input" oninput="syncSearch(this.value)" placeholder="Nhập tên tài liệu, môn học, mẫu hợp đồng, mã học phần..." class="w-full px-3 py-3 text-slate-900 dark:text-white bg-transparent text-sm sm:text-base focus:outline-none">
+                        </div>
+                        <select id="hero-format-select" onchange="filterByFormat(this.value)" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-mono font-semibold border border-slate-200 dark:border-slate-700 focus:outline-none">
+                            <option value="ALL">Tất cả định dạng</option>
+                            <option value="PDF">PDF (.pdf)</option>
+                            <option value="DOCX">Word (.docx)</option>
+                            <option value="XLSX">Excel (.xlsx)</option>
+                            <option value="PPTX">Slide (.pptx)</option>
+                        </select>
+                        <button onclick="scrollToLibrary()" class="px-6 py-3 rounded-xl bg-solar-500 hover:bg-solar-400 text-slateink font-display font-bold text-sm sm:text-base transition shadow-md shrink-0">
+                            Tìm Tài Liệu
+                        </button>
+                    </div>
+
+                    <!-- Popular Search Tags -->
+                    <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+                        <span class="text-slate-400">Từ khóa phổ biến:</span>
+                        <button onclick="quickTagSearch('Kinh tế vi mô')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">#Kinh tế vi mô</button>
+                        <button onclick="quickTagSearch('Hợp đồng lao động')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">#Hợp đồng lao động</button>
+                        <button onclick="quickTagSearch('KPI')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">#Bảng tính KPI</button>
+                        <button onclick="quickTagSearch('IELTS')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">#Tài liệu IELTS</button>
+                        <button onclick="quickTagSearch('Pitch Deck')" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">#Slide Pitch Deck</button>
+                    </div>
+                </div>
+
+                <!-- Hero Stats -->
+                <div class="mt-12 grid grid-cols-3 gap-4 max-w-2xl mx-auto pt-8 border-t border-white/10">
+                    <div>
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-white">52,400+</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-0.5">Tài liệu đã kiểm duyệt</div>
+                    </div>
+                    <div>
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-solar-400">0 giây</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-0.5">Tốc độ phản hồi trạm</div>
+                    </div>
+                    <div>
+                        <div class="font-display text-2xl sm:text-3xl font-extrabold text-teal-400">24/7</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-0.5">Phục vụ không ngừng nghỉ</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN DOCUMENT LIBRARY SECTION -->
+        <main id="document-library" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Filter & Controls Bar -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+                <!-- Category Tabs -->
+                <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0">
+                    <button onclick="filterByCategory('ALL')" data-cat="ALL" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cobalt-600 text-white whitespace-nowrap transition">
+                        Tất cả danh mục
+                    </button>
+                    <button onclick="filterByCategory('Giáo trình & Đề thi')" data-cat="Giáo trình & Đề thi" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cobalt-600 whitespace-nowrap transition">
+                        Giáo trình & Đề thi
+                    </button>
+                    <button onclick="filterByCategory('Biểu mẫu Hành chính')" data-cat="Biểu mẫu Hành chính" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cobalt-600 whitespace-nowrap transition">
+                        Biểu mẫu Hành chính
+                    </button>
+                    <button onclick="filterByCategory('Mẫu Slide & Excel')" data-cat="Mẫu Slide & Excel" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cobalt-600 whitespace-nowrap transition">
+                        Mẫu Slide & Excel
+                    </button>
+                    <button onclick="filterByCategory('Sách & Ebook')" data-cat="Sách & Ebook" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cobalt-600 whitespace-nowrap transition">
+                        Sách & Ebook
+                    </button>
+                    <button onclick="filterByCategory('Tài nguyên Thiết kế')" data-cat="Tài nguyên Thiết kế" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cobalt-600 whitespace-nowrap transition">
+                        Tài nguyên Thiết kế
+                    </button>
+                </div>
+
+                <!-- Format Pills -->
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs text-slate-500 dark:text-slate-400 mr-1">Định dạng:</span>
+                    <button onclick="filterByFormat('ALL')" data-fmt="ALL" class="fmt-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition">ALL</button>
+                    <button onclick="filterByFormat('PDF')" data-fmt="PDF" class="fmt-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-red-50 text-red-600 border border-red-200 dark:bg-red-950/50 dark:text-red-400 dark:border-red-900 transition">PDF</button>
+                    <button onclick="filterByFormat('DOCX')" data-fmt="DOCX" class="fmt-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-blue-50 text-blue-600 border border-blue-200 dark:bg-blue-950/50 dark:text-blue-400 dark:border-blue-900 transition">DOCX</button>
+                    <button onclick="filterByFormat('XLSX')" data-fmt="XLSX" class="fmt-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-400 dark:border-emerald-900 transition">XLSX</button>
+                    <button onclick="filterByFormat('PPTX')" data-fmt="PPTX" class="fmt-btn px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-orange-50 text-orange-600 border border-orange-200 dark:bg-orange-950/50 dark:text-orange-400 dark:border-orange-900 transition">PPTX</button>
+                </div>
+            </div>
+
+            <!-- Result Count & Reset -->
+            <div class="flex items-center justify-between my-5">
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Hiển thị <strong id="doc-count" class="text-slate-900 dark:text-white">10</strong> tài liệu phù hợp tại trạm
+                </p>
+                <button id="reset-filter-btn" onclick="resetAllFilters()" class="hidden text-xs font-semibold text-cobalt-600 dark:text-blue-400 hover:underline">
+                    × Xóa bộ lọc tìm kiếm
+                </button>
+            </div>
+
+            <!-- Document Cards Grid -->
+            <div id="documents-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Rendered by JavaScript -->
+            </div>
+
+            <!-- Empty State (Khi không tìm thấy kết quả) -->
+            <div id="empty-state" class="hidden py-16 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-3">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Không tìm thấy tài liệu khớp từ khóa</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Thử tìm với từ khóa ngắn gọn hơn hoặc đặt lại bộ lọc định dạng.</p>
+                <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-cobalt-600 text-white text-sm font-semibold hover:bg-cobalt-900 transition">
+                    Xem tất cả tài liệu
+                </button>
+            </div>
+
+            <!-- KHU VỰC "TRẠM TỐC HÀNH 24/7" (BỘ SƯU TẬP COMBO NỔI BẬT) -->
+            <section class="mt-16 rounded-3xl bg-gradient-to-r from-cobalt-900 via-cobalt-600 to-mint-600 p-6 sm:p-10 text-white shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 text-solar-400 text-xs font-mono font-bold mb-2">
+                            ⚡ TRẠM TỐC HÀNH 24/7 • BỘ SƯU TẬP CHỌN LỌC
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold">Combo Tài Liệu Chuyên Đề Tải Trọn Gói</h3>
+                        <p class="text-blue-100 text-sm sm:text-base mt-1">Tổng hợp sẵn theo lộ trình học tập và công việc, tiết kiệm 80% thời gian tìm kiếm.</p>
+                    </div>
+                    <button onclick="triggerToast('Đã chuẩn bị gói tải nhanh Trạm Tốc Hành 24/7!', 'success')" class="self-start lg:self-center px-5 py-3 rounded-xl bg-solar-500 hover:bg-solar-400 text-slateink font-display font-bold text-sm transition shadow-lg shrink-0">
+                        Khám phá tất cả Combo →
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- Combo 1 -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-solar-500 text-slateink font-mono font-bold text-xs">18 FILES • ZIP</span>
+                                <span class="text-xs text-blue-100">42.5 MB</span>
+                            </div>
+                            <h4 class="font-display font-bold text-lg">Trọn Bộ Hành Chính Nhân Sự Doanh Nghiệp</h4>
+                            <p class="text-xs text-blue-100 mt-2 leading-relaxed">Hợp đồng lao động, quy chế lương thưởng, mẫu đánh giá KPI, biên bản bàn giao chuẩn Luật Lao Động mới nhất.</p>
+                        </div>
+                        <button onclick="triggerToast('Đang tải xuống: Combo-Hanh-Chinh-Nhan-Su-247.zip', 'success')" class="mt-5 w-full py-2.5 rounded-xl bg-white text-cobalt-900 hover:bg-solar-400 hover:text-slateink font-semibold text-xs transition">
+                            Tải Trọn Bộ (Miễn phí)
+                        </button>
+                    </div>
+
+                    <!-- Combo 2 -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-teal-400 text-slateink font-mono font-bold text-xs">24 FILES • PDF</span>
+                                <span class="text-xs text-blue-100">118 MB</span>
+                            </div>
+                            <h4 class="font-display font-bold text-lg">Ôn Thi Đại Cương & Kinh Tế Lượng Bách Khoa - KTQD</h4>
+                            <p class="text-xs text-blue-100 mt-2 leading-relaxed">Tổng hợp đề thi giữa kỳ, cuối kỳ 5 năm gần nhất kèm lời giải chi tiết từng bước và mẹo bấm máy tính.</p>
+                        </div>
+                        <button onclick="triggerToast('Đang tải xuống: Combo-De-Thi-Kinh-Te-Luong-247.zip', 'success')" class="mt-5 w-full py-2.5 rounded-xl bg-white text-cobalt-900 hover:bg-solar-400 hover:text-slateink font-semibold text-xs transition">
+                            Tải Trọn Bộ (Miễn phí)
+                        </button>
+                    </div>
+
+                    <!-- Combo 3 -->
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 hover:bg-white/15 transition flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-300 text-slateink font-mono font-bold text-xs">12 FILES • PPTX</span>
+                                <span class="text-xs text-blue-100">86.0 MB</span>
+                            </div>
+                            <h4 class="font-display font-bold text-lg">Bộ Slide Báo Cáo Luận Văn & Startup Pitch Deck</h4>
+                            <p class="text-xs text-blue-100 mt-2 leading-relaxed">Hơn 300+ layout biểu đồ vector, infographic động dễ dàng tùy biến màu sắc trên PowerPoint & Google Slides.</p>
+                        </div>
+                        <button onclick="triggerToast('Đang tải xuống: Combo-Slide-PitchDeck-247.zip', 'success')" class="mt-5 w-full py-2.5 rounded-xl bg-white text-cobalt-900 hover:bg-solar-400 hover:text-slateink font-semibold text-xs transition">
+                            Tải Trọn Bộ (Miễn phí)
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- WEBSITE FOOTER -->
+        <footer class="bg-slateink text-slate-300 border-t border-slate-800 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+                    <!-- Brand Info -->
+                    <div class="lg:col-span-4">
+                        <div class="flex items-center gap-2.5 mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" class="w-9 h-9">
+                                <rect x="4" y="4" width="72" height="72" rx="18" fill="#2563EB"/>
+                                <path d="M20 24 H60 L54 33 H44.5 V60 H35.5 V33 H26 Z" fill="#FFFFFF"/>
+                                <circle cx="60" cy="22" r="6" fill="#F59E0B"/>
+                                <path d="M22 53 C28 61, 52 61, 58 51" stroke="#14B8A6" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                            </svg>
+                            <span class="font-display font-extrabold text-xl text-white">TramTaiLieu<span class="text-solar-500">247</span></span>
+                        </div>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Nền tảng chia sẻ và lưu trữ tài liệu số thông minh dành cho sinh viên, giảng viên và nhân sự văn phòng Việt Nam. Vận hành liên tục 24/7.
+                        </p>
+                        <div class="mt-4 flex items-center gap-2 text-xs font-mono text-teal-400">
+                            <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+                            Trạng thái máy chủ: Hoạt động ổn định (99.98%)
+                        </div>
+                    </div>
+
+                    <!-- Quick Links 1 -->
+                    <div class="lg:col-span-2">
+                        <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Danh Mục Chính</h4>
+                        <ul class="space-y-2.5 text-sm text-slate-400">
+                            <li><button onclick="filterByCategory('Giáo trình & Đề thi')" class="hover:text-solar-400 transition">Giáo trình & Đề thi</button></li>
+                            <li><button onclick="filterByCategory('Biểu mẫu Hành chính')" class="hover:text-solar-400 transition">Biểu mẫu Hành chính</button></li>
+                            <li><button onclick="filterByCategory('Mẫu Slide & Excel')" class="hover:text-solar-400 transition">Mẫu Slide & Excel</button></li>
+                            <li><button onclick="filterByCategory('Sách & Ebook')" class="hover:text-solar-400 transition">Sách & Ebook</button></li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Links 2 -->
+                    <div class="lg:col-span-2">
+                        <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quy Định & Hỗ Trợ</h4>
+                        <ul class="space-y-2.5 text-sm text-slate-400">
+                            <li><a href="#brand-identity" class="hover:text-solar-400 transition">Bộ Nhận Diện Thương Hiệu</a></li>
+                            <li><button onclick="triggerToast('Chính sách bản quyền DMCA & Sở hữu trí tuệ', 'info')" class="hover:text-solar-400 transition">Chính sách bản quyền</button></li>
+                            <li><button onclick="openUploadModal()" class="hover:text-solar-400 transition">Đóng góp tài liệu</button></li>
+                            <li><button onclick="triggerToast('Liên hệ hỗ trợ: hotro@tramtailieu247.vn', 'info')" class="hover:text-solar-400 transition">Báo cáo vi phạm</button></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="lg:col-span-4">
+                        <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Nhận Bản Tin Tri Thức Hàng Tuần</h4>
+                        <p class="text-xs text-slate-400 mb-3">Nhận thông báo khi có bộ đề thi mới, biểu mẫu pháp luật cập nhật và template miễn phí.</p>
+                        <form onsubmit="handleSubscribe(event)" class="flex gap-2">
+                            <input type="email" required placeholder="Email của bạn..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-solar-500">
+                            <button type="submit" class="px-4 py-2.5 rounded-xl bg-solar-500 hover:bg-solar-400 text-slateink font-bold text-xs sm:text-sm transition shrink-0">
+                                Đăng ký
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                    <p>© 2026 TramTaiLieu247.vn — Trạm Dừng Tri Thức Không Ngủ. All rights reserved.</p>
+                    <p class="font-mono">Brand Identity & UI System v2.47</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: XEM TRƯỚC TÀI LIỆU (DOCUMENT PREVIEW MODAL)                  -->
+    <!-- ===================================================================== -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2">
+                    <span id="modal-badge" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-red-100 text-red-700">PDF</span>
+                    <span id="modal-code" class="font-mono text-xs text-slate-400">#TTL-24701</span>
+                </div>
+                <button onclick="closePreviewModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-6 max-h-[75vh] overflow-y-auto">
+                <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Tiêu đề tài liệu</h3>
+                
+                <div class="flex flex-wrap items-center gap-4 mt-3 text-xs text-slate-500 dark:text-slate-400">
+                    <span id="modal-category" class="font-medium text-cobalt-600 dark:text-blue-400">Danh mục</span>
+                    <span>•</span>
+                    <span id="modal-size">Dung lượng: 4.5 MB</span>
+                    <span>•</span>
+                    <span id="modal-pages">Số trang: 48 trang</span>
+                    <span>•</span>
+                    <span id="modal-downloads">1,240 lượt tải</span>
+                </div>
+
+                <p id="modal-desc" class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                    Mô tả chi tiết tài liệu...
+                </p>
+
+                <!-- Mục lục trích xuất -->
+                <div class="mt-5">
+                    <h4 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-2.5">Mục lục & Nội dung chính trong tệp:</h4>
+                    <ul id="modal-toc" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 bg-crisppaper dark:bg-slate-950/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 font-mono">
+                        <!-- Rendered dynamically -->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-mint-600 dark:text-teal-400 font-medium flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Đã quét an toàn • Tải trực tiếp không quảng cáo
+                </span>
+                <div class="flex items-center gap-2">
+                    <button onclick="closePreviewModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        Đóng
+                    </button>
+                    <button id="modal-download-btn" class="px-5 py-2 rounded-xl bg-cobalt-600 hover:bg-cobalt-900 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-md">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        Tải Tài Liệu Ngay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: TẢI LÊN TÀI LIỆU MỚI (UPLOAD MODAL)                          -->
+    <!-- ===================================================================== -->
+    <div id="upload-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Đóng Góp Tài Liệu Lên Trạm</h3>
+                <button onclick="closeUploadModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form onsubmit="handleUploadDocument(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">Tên tài liệu *</label>
+                    <input type="text" id="up-title" required placeholder="VD: Đề cương ôn tập Triết học Mác - Lênin 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">Danh mục</label>
+                        <select id="up-category" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                            <option value="Giáo trình & Đề thi">Giáo trình & Đề thi</option>
+                            <option value="Biểu mẫu Hành chính">Biểu mẫu Hành chính</option>
+                            <option value="Mẫu Slide & Excel">Mẫu Slide & Excel</option>
+                            <option value="Sách & Ebook">Sách & Ebook</option>
+                            <option value="Tài nguyên Thiết kế">Tài nguyên Thiết kế</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">Định dạng</label>
+                        <select id="up-format" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono">
+                            <option value="PDF">PDF</option>
+                            <option value="DOCX">DOCX</option>
+                            <option value="XLSX">XLSX</option>
+                            <option value="PPTX">PPTX</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 mb-1">Mô tả ngắn gọn</label>
+                    <textarea id="up-desc" rows="2" placeholder="Tóm tắt nội dung chính của tài liệu..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-cobalt-600"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeUploadModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold">Hủy</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-cobalt-600 hover:bg-cobalt-900 text-white text-xs sm:text-sm font-bold shadow-md">Đăng Lên TramTaiLieu247</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // ==========================================
+        // 1. DỮ LIỆU TÀI LIỆU MẪU (TRAMTAILIEU247)
+        // ==========================================
+        const documentsData = [
+            {
+                id: "TTL-24701",
+                title: "Giáo Trình Kinh Tế Vi Mô & Bài Tập Có Lời Giải Chi Tiết",
+                category: "Giáo trình & Đề thi",
+                format: "PDF",
+                size: "8.4 MB",
+                pages: "142 trang",
+                downloads: 4820,
+                rating: 4.9,
+                desc: "Tài liệu tổng hợp đầy đủ lý thuyết cung cầu, độ co giãn, hành vi người tiêu dùng và cấu trúc thị trường kèm 120 bài tập trắc nghiệm & tự luận có lời giải.",
+                toc: ["Chương 1: Mười nguyên lý của Kinh tế học", "Chương 2: Cung, Cầu và Chính sách Chính phủ", "Chương 3: Lý thuyết hành vi người tiêu dùng", "Phụ lục: 5 Đề thi cuối kỳ có đáp án chi tiết"]
+            },
+            {
+                id: "TTL-24702",
+                title: "Bộ 15 Mẫu Hợp Đồng Lao Động & Phụ Lục Chuẩn Luật Mới",
+                category: "Biểu mẫu Hành chính",
+                format: "DOCX",
+                size: "1.9 MB",
+                pages: "36 trang",
+                downloads: 6150,
+                rating: 5.0,
+                desc: "Biểu mẫu soạn thảo sẵn định dạng Word dễ chỉnh sửa: Hợp đồng thử việc, HĐLĐ xác định thời hạn, thỏa thuận bảo mật thông tin NDA và cam kết đào tạo.",
+                toc: ["01. Mẫu Hợp đồng thử việc chuẩn 2026", "02. Hợp đồng lao động xác định thời hạn", "03. Thỏa thuận bảo mật thông tin (NDA)", "04. Biên bản thanh lý hợp đồng lao động"]
+            },
+            {
+                id: "TTL-24703",
+                title: "Hệ Thống Bảng Tính Quản Lý KPI & Chấm Công Tự Động",
+                category: "Mẫu Slide & Excel",
+                format: "XLSX",
+                size: "3.2 MB",
+                pages: "8 sheets",
+                downloads: 3940,
+                rating: 4.8,
+                desc: "File Excel tích hợp sẵn công thức tự động tính lương, tăng ca, thưởng KPI theo phòng ban và biểu đồ Dashboard trực quan cho quản lý.",
+                toc: ["Sheet 1: Dashboard Tổng quan nhân sự", "Sheet 2: Bảng chấm công tự động theo ca", "Sheet 3: Ma trận đánh giá KPI quý", "Sheet 4: Bảng tính lương & Bảo hiểm xã hội"]
+            },
+            {
+                id: "TTL-24704",
+                title: "Template Slide Bảo Vệ Khóa Luận Tốt Nghiệp & Nghiên Cứu",
+                category: "Mẫu Slide & Excel",
+                format: "PPTX",
+                size: "24.6 MB",
+                pages: "45 slides",
+                downloads: 5290,
+                rating: 4.9,
+                desc: "Bộ giao diện thuyết trình phong cách học thuật hiện đại với hệ thống biểu đồ số liệu, sơ đồ quy trình nghiên cứu và bảng so sánh sắc nét.",
+                toc: ["Slide 01-05: Mở đầu & Lý do chọn đề tài", "Slide 06-18: Cơ sở lý thuyết & Mô hình nghiên cứu", "Slide 19-35: Phân tích dữ liệu & Biểu đồ động", "Slide 36-45: Kết luận & Kiến nghị giải pháp"]
+            },
+            {
+                id: "TTL-24705",
+                title: "Tổng Hợp 500 Từ Vựng & Cấu Trúc IELTS Writing Task 1 & 2",
+                category: "Sách & Ebook",
+                format: "PDF",
+                size: "12.1 MB",
+                pages: "96 trang",
+                downloads: 7410,
+                rating: 4.9,
+                desc: "Sổ tay tự học IELTS Writing band 7.5+ phân loại từ vựng theo 12 chủ đề thường gặp nhất kèm bài mẫu phân tích từng đoạn.",
+                toc: ["Phần 1: Ngôn ngữ mô tả biểu đồ Task 1", "Phần 2: Cấu trúc câu phức nâng điểm Grammar", "Phần 3: 12 Topic từ vựng học thuật Task 2", "Phần 4: 20 Bài mẫu Band 8.0+ có giải thích"]
+            },
+            {
+                id: "TTL-24706",
+                title: "Đề Cương Ôn Thi Pháp Luật Đại Cương (Trắc Nghiệm Có Đáp Án)",
+                category: "Giáo trình & Đề thi",
+                format: "PDF",
+                size: "4.7 MB",
+                pages: "64 trang",
+                downloads: 8320,
+                rating: 4.8,
+                desc: "Ngân hàng 450 câu hỏi trắc nghiệm môn Pháp luật đại cương bám sát giáo trình Bộ GD&ĐT, tô đậm đáp án đúng giúp ôn thi cấp tốc.",
+                toc: ["Chủ đề 1: Nguồn gốc Nhà nước và Pháp luật", "Chủ đề 2: Quy phạm pháp luật & Quan hệ pháp luật", "Chủ đề 3: Luật Dân sự & Luật Lao động cơ bản", "Chủ đề 4: Bộ 5 đề thi thử tổng hợp"]
+            },
+            {
+                id: "TTL-24707",
+                title: "Bộ 200+ Icon Vector & Infographic Cho Thiết Kế Thương Hiệu",
+                category: "Tài nguyên Thiết kế",
+                format: "PPTX",
+                size: "18.5 MB",
+                pages: "30 slides",
+                downloads: 2890,
+                rating: 4.7,
+                desc: "Kho biểu tượng vector thuần túy có thể đổi màu, phóng to không vỡ nét, dùng trực tiếp trong PowerPoint, Illustrator hoặc Figma.",
+                toc: ["Nhóm 1: Icon Công nghệ & Dữ liệu số", "Nhóm 2: Icon Kinh doanh & Tài chính", "Nhóm 3: Sơ đồ Timeline & Roadmap", "Nhóm 4: Huy hiệu & Nhãn dán khuyến mãi"]
+            },
+            {
+                id: "TTL-24708",
+                title: "Mẫu Kế Hoạch Kinh Doanh & Dự Toán Tài Chính Startup 3 Năm",
+                category: "Mẫu Slide & Excel",
+                format: "XLSX",
+                size: "5.8 MB",
+                pages: "12 sheets",
+                downloads: 3120,
+                rating: 4.9,
+                desc: "Mô hình tài chính chuẩn giúp nhà sáng lập tính toán điểm hòa vốn (Break-even), dòng tiền (Cashflow), chi phí CAC/LTV thuyết phục nhà đầu tư.",
+                toc: ["Sheet 1: Giả định tăng trưởng & Doanh thu", "Sheet 2: Dự toán chi phí vận hành & Marketing", "Sheet 3: Báo cáo lãi lỗ (P&L) 36 tháng", "Sheet 4: Phân tích điểm hòa vốn & Định giá"]
+            }
+        ];
+
+        let activeCategory = 'ALL';
+        let activeFormat = 'ALL';
+        let searchQuery = '';
+
+        // ==========================================
+        // 2. RENDER LƯỚI THẺ TÀI LIỆU
+        // ==========================================
+        function getFormatBadgeStyle(format) {
+            switch (format) {
+                case 'PDF':
+                    return 'bg-red-50 text-red-600 border-red-200 dark:bg-red-950/60 dark:text-red-400 dark:border-red-900';
+                case 'DOCX':
+                    return 'bg-blue-50 text-blue-600 border-blue-200 dark:bg-blue-950/60 dark:text-blue-400 dark:border-blue-900';
+                case 'XLSX':
+                    return 'bg-emerald-50 text-emerald-600 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-900';
+                case 'PPTX':
+                    return 'bg-orange-50 text-orange-600 border-orange-200 dark:bg-orange-950/60 dark:text-orange-400 dark:border-orange-900';
+                default:
+                    return 'bg-slate-100 text-slate-700 border-slate-200';
+            }
+        }
+
+        function renderDocuments() {
+            const grid = document.getElementById('documents-grid');
+            const emptyState = document.getElementById('empty-state');
+            const docCountEl = document.getElementById('doc-count');
+            const resetBtn = document.getElementById('reset-filter-btn');
+
+            const filtered = documentsData.filter(doc => {
+                const matchCat = activeCategory === 'ALL' || doc.category === activeCategory;
+                const matchFmt = activeFormat === 'ALL' || doc.format === activeFormat;
+                const q = searchQuery.toLowerCase().trim();
+                const matchSearch = !q || 
+                    doc.title.toLowerCase().includes(q) || 
+                    doc.category.toLowerCase().includes(q) || 
+                    doc.desc.toLowerCase().includes(q) ||
+                    doc.id.toLowerCase().includes(q);
+                return matchCat && matchFmt && matchSearch;
+            });
+
+            docCountEl.textContent = filtered.length;
+
+            // Hiển thị nút reset nếu đang có bộ lọc
+            if (activeCategory !== 'ALL' || activeFormat !== 'ALL' || searchQuery.trim() !== '') {
+                resetBtn.classList.remove('hidden');
+            } else {
+                resetBtn.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(doc => `
+                <article class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-cobalt-500/50 transition-all duration-300">
+                    <div>
+                        <!-- Header thẻ: Format Badge & Rating -->
+                        <div class="flex items-center justify-between gap-2 mb-3.5">
+                            <span class="px-2.5 py-1 rounded-lg border font-mono text-xs font-bold ${getFormatBadgeStyle(doc.format)}">
+                                ${doc.format}
+                            </span>
+                            <div class="flex items-center gap-1 text-xs font-semibold text-amber-500">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <span>${doc.rating.toFixed(1)}</span>
+                            </div>
+                        </div>
+
+                        <!-- Category Tag -->
+                        <div class="text-[11px] font-semibold text-cobalt-600 dark:text-blue-400 mb-1.5">
+                            ${doc.category}
+                        </div>
+
+                        <!-- Title -->
+                        <h3 onclick="openPreviewModal('${doc.id}')" class="font-display font-bold text-base text-slate-900 dark:text-white group-hover:text-cobalt-600 dark:group-hover:text-blue-400 transition line-clamp-2 cursor-pointer leading-snug">
+                            ${doc.title}
+                        </h3>
+
+                        <!-- Short Desc -->
+                        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                            ${doc.desc}
+                        </p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <!-- Metadata -->
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-3.5">
+                            <span>${doc.size} • ${doc.pages}</span>
+                            <span class="flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                ${doc.downloads.toLocaleString('vi-VN')}
+                            </span>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="flex items-center gap-2">
+                            <button onclick="openPreviewModal('${doc.id}')" class="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
+                                Xem trước
+                            </button>
+                            <button onclick="downloadDocument('${doc.id}')" class="flex-1 py-2 px-3 rounded-xl bg-cobalt-600 hover:bg-cobalt-900 text-white text-xs font-semibold transition flex items-center justify-center gap-1 shadow-sm">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                Tải ngay
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ==========================================
+        // 3. BỘ LỌC & TÌM KIẾM TƯƠNG TÁC
+        // ==========================================
+        function filterByCategory(category) {
+            activeCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cobalt-600 text-white whitespace-nowrap transition shadow-sm';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cobalt-600 whitespace-nowrap transition';
+                }
+            });
+            renderDocuments();
+        }
+
+        function filterByFormat(format) {
+            activeFormat = format;
+            const heroSelect = document.getElementById('hero-format-select');
+            if (heroSelect) heroSelect.value = format;
+
+            document.querySelectorAll('.fmt-btn').forEach(btn => {
+                if (btn.dataset.fmt === format) {
+                    btn.classList.add('ring-2', 'ring-cobalt-600', 'ring-offset-1', 'dark:ring-offset-slateink');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-cobalt-600', 'ring-offset-1', 'dark:ring-offset-slateink');
+                }
+            });
+            renderDocuments();
+        }
+
+        function syncSearch(val) {
+            searchQuery = val;
+            const headerInput = document.getElementById('header-search-input');
+            const heroInput = document.getElementById('hero-search-input');
+            if (headerInput && headerInput.value !== val) headerInput.value = val;
+            if (heroInput && heroInput.value !== val) heroInput.value = val;
+            renderDocuments();
+        }
+
+        function quickTagSearch(tag) {
+            syncSearch(tag);
+            scrollToLibrary();
+        }
+
+        function scrollToLibrary() {
+            document.getElementById('document-library').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetAllFilters() {
+            activeCategory = 'ALL';
+            activeFormat = 'ALL';
+            syncSearch('');
+            filterByCategory('ALL');
+            filterByFormat('ALL');
+        }
+
+        // ==========================================
+        // 4. MODAL XEM TRƯỚC & TẢI TÀI LIỆU
+        // ==========================================
+        function openPreviewModal(docId) {
+            const doc = documentsData.find(d => d.id === docId);
+            if (!doc) return;
+
+            document.getElementById('modal-badge').textContent = doc.format;
+            document.getElementById('modal-badge').className = `px-2.5 py-1 rounded-lg border font-mono text-xs font-bold ${getFormatBadgeStyle(doc.format)}`;
+            document.getElementById('modal-code').textContent = `#${doc.id}`;
+            document.getElementById('modal-title').textContent = doc.title;
+            document.getElementById('modal-category').textContent = doc.category;
+            document.getElementById('modal-size').textContent = `Dung lượng: ${doc.size}`;
+            document.getElementById('modal-pages').textContent = `Độ dài: ${doc.pages}`;
+            document.getElementById('modal-downloads').textContent = `${doc.downloads.toLocaleString('vi-VN')} lượt tải`;
+            document.getElementById('modal-desc').textContent = doc.desc;
+
+            const tocList = document.getElementById('modal-toc');
+            tocList.innerHTML = doc.toc.map(item => `<li class="flex items-start gap-2"><span class="text-cobalt-600 dark:text-blue-400">▸</span><span>${item}</span></li>`).join('');
+
+            const dlBtn = document.getElementById('modal-download-btn');
+            dlBtn.onclick = () => {
+                downloadDocument(doc.id);
+                closePreviewModal();
+            };
+
+            const modal = document.getElementById('preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('preview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function downloadDocument(docId) {
+            const doc = documentsData.find(d => d.id === docId);
+            if (!doc) return;
+            doc.downloads += 1;
+            renderDocuments();
+            triggerToast(`Đang tải xuống: "${doc.title}" (${doc.format})`, 'success');
+        }
+
+        // ==========================================
+        // 5. MODAL UPLOAD TÀI LIỆU MỚI
+        // ==========================================
+        function openUploadModal() {
+            const modal = document.getElementById('upload-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeUploadModal() {
+            const modal = document.getElementById('upload-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleUploadDocument(e) {
+            e.preventDefault();
+            const title = document.getElementById('up-title').value.trim();
+            const category = document.getElementById('up-category').value;
+            const format = document.getElementById('up-format').value;
+            const desc = document.getElementById('up-desc').value.trim() || 'Tài liệu được cộng đồng đóng góp và kiểm duyệt bởi hệ thống TramTaiLieu247.';
+
+            if (!title) return;
+
+            const newDoc = {
+                id: `TTL-${Math.floor(24709 + Math.random() * 90)}`,
+                title,
+                category,
+                format,
+                size: '3.6 MB',
+                pages: '28 trang',
+                downloads: 1,
+                rating: 5.0,
+                desc,
+                toc: ['Phần 1: Nội dung tổng quan tài liệu', 'Phần 2: Chi tiết biểu mẫu & Hướng dẫn áp dụng']
+            };
+
+            documentsData.unshift(newDoc);
+            renderDocuments();
+            closeUploadModal();
+            e.target.reset();
+            scrollToLibrary();
+            triggerToast(`Đã đăng tài liệu "${title}" lên TramTaiLieu247!`, 'success');
+        }
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            e.target.reset();
+            triggerToast('Đăng ký nhận bản tin tri thức TramTaiLieu247 thành công!', 'success');
+        }
+
+        // ==========================================
+        // 6. TIỆN ÍCH BRANDING: TẢI SVG & COPY MÃ
+        // ==========================================
+        function downloadSVG(elementId, filename) {
+            try {
+                const svgEl = document.getElementById(elementId);
+                if (!svgEl) return;
+                const serializer = new XMLSerializer();
+                let source = serializer.serializeToString(svgEl);
+                if (!source.match(/^<svg[^>]+xmlns="http\:\/\/www\.w3\.org\/2000\/svg"/)) {
+                    source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+                }
+                const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                triggerToast(`Đã tải tệp vector: ${filename}`, 'success');
+            } catch (err) {
+                triggerToast('Không thể tải tệp SVG trên trình duyệt này.', 'info');
+            }
+        }
+
+        function copyTextFallback(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+        }
+
+        function copySVGCode(elementId, label) {
+            const svgEl = document.getElementById(elementId);
+            if (!svgEl) return;
+            const serializer = new XMLSerializer();
+            const source = serializer.serializeToString(svgEl);
+            copyTextFallback(source);
+            triggerToast(`Đã sao chép mã nguồn SVG của ${label}!`, 'success');
+        }
+
+        function copyHex(hex, name) {
+            copyTextFallback(hex);
+            triggerToast(`Đã copy mã màu ${name}: ${hex}`, 'success');
+        }
+
+        // ==========================================
+        // 7. DARK/LIGHT MODE & TOAST NOTIFICATION
+        // ==========================================
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const label = document.getElementById('theme-label');
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                label.textContent = 'Nền Sáng';
+            } else {
+                label.textContent = 'Nền Tối';
+            }
+        }
+
+        function triggerToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const accentColor = type === 'success' ? 'border-mint-500 bg-slateink text-white' : 'border-cobalt-500 bg-slateink text-white';
+            
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border-l-4 ${accentColor} shadow-2xl text-xs sm:text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-mint-500' : 'bg-solar-500'} shrink-0"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Khởi tạo dữ liệu khi trang tải xong
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDocuments();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!-- @dsCard height=320 -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; padding: 0; background: var(--surface-100); }
+  .cover-wrap { width: 960px; height: 320px; }
+  .name { font-family: var(--sans); font-weight: 700; fill: var(--primary); }
+  .tagline { font-family: var(--sans); font-weight: 400; fill: var(--ink-muted); }
+  .slab { fill: var(--primary); }
+  .blockB { fill: var(--accent); }
+  .blockC { fill: var(--ink); }
+  .punch { fill: var(--surface-100); }
+</style>
+</head>
+<body>
+<div class="cover-wrap">
+<svg viewBox="0 0 960 320" width="960" height="320" xmlns="http://www.w3.org/2000/svg">
+<!--
+  blocks: slab (primary, x480 y0 260x320 rx16); blockB (accent, x764 y0 196x150 rx16); blockC (ink, x764 y174 196x146 rx16) — ~45% of cover
+  arrangement: tall primary slab (warehouse "kho" shelf) with two stacked satellite blocks on the right
+  pattern: punched discs (radius-full) diagonal through the slab — "soft, friendly, large radii" row, echoes radius-lg cards across the UI
+  scales: space-8 margins, radius-lg block corners, radius-full disc punches
+-->
+<rect x="0" y="0" width="960" height="320" fill="var(--surface-100)" />
+
+<rect class="slab" x="480" y="0" width="260" height="320" rx="16" />
+<rect class="blockB" x="764" y="0" width="196" height="150" rx="16" />
+<rect class="blockC" x="764" y="174" width="196" height="146" rx="16" />
+
+<circle class="punch" cx="560" cy="72" r="24" />
+<circle class="punch" cx="612" cy="152" r="24" />
+<circle class="punch" cx="560" cy="232" r="24" />
+<circle class="punch" cx="700" cy="40" r="14" />
+
+<text class="name" x="24" y="250" font-size="64" style="line-height:0.95">KhoMienPhi</text>
+<text class="tagline" x="24" y="276" font-size="13">Kho tài nguyên miễn phí cho học tập &amp; công việc</text>
+</svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {"v": 1, "at": "2026-12-02T08:19:00Z"},
+  "title": "KhoMienPhi — Brand Design System",
+  "namespace": "KhoMienPhi",
+  "libraries": [],
+  "sections": {},
+  "groups": [],
+  "assetGroups": {},
+  "blobs": {},
+  "docs": {"readme": "project/README.md", "sections": []},
+  "lastChange": {"by": "Kang", "at": "2026-12-02T08:19:00Z", "via": "chat", "note": "Khởi tạo định hướng thương hiệu: brand book, bảng màu/typography/spacing, cover."}
+}
