@@ -1,12 +1,11 @@
 "use client";
 
 import { LogoMark } from "@/components/logo";
-import { categories } from "@/lib/documents";
 import { useLibrary, scrollToLibrary } from "@/lib/library-context";
 import { useToast } from "@/components/providers/toast-provider";
 
 export function SiteFooter() {
-  const { setActiveCategory } = useLibrary();
+  const { categories, setActiveCategory } = useLibrary();
   const { toast } = useToast();
 
   const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {

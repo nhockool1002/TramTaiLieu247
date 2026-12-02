@@ -18,6 +18,7 @@ export function AuthModal() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const resetForm = () => {
     setName("");
@@ -47,14 +48,21 @@ export function AuthModal() {
       return;
     }
 
-    if (mode === "login") {
-      await login(email, password);
-      toast("Đăng nhập thành công!", "success");
-    } else {
-      await signup(name.trim(), email, password);
-      toast(`Chào mừng ${name.trim()} đến với TramTaiLieu247!`, "success");
+    setSubmitting(true);
+    try {
+      if (mode === "login") {
+        await login(email, password);
+        toast("Đăng nhập thành công!", "success");
+      } else {
+        await signup(name.trim(), email, password);
+        toast(`Chào mừng ${name.trim()} đến với TramTaiLieu247!`, "success");
+      }
+      resetForm();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Có lỗi xảy ra, thử lại sau.");
+    } finally {
+      setSubmitting(false);
     }
-    resetForm();
   };
 
   return (
@@ -144,9 +152,10 @@ export function AuthModal() {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-cobalt-600 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-cobalt-900"
+              disabled={submitting}
+              className="w-full rounded-xl bg-cobalt-600 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-cobalt-900 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {mode === "login" ? "Đăng Nhập" : "Đăng Ký"}
+              {submitting ? "Đang xử lý..." : mode === "login" ? "Đăng Nhập" : "Đăng Ký"}
             </button>
 
             <button

@@ -1,17 +1,26 @@
 "use client";
 
+import Link from "next/link";
 import { Download, Star } from "lucide-react";
 import { formatBadgeClass, type TramDocument } from "@/lib/documents";
 import { useLibrary } from "@/lib/library-context";
 import { useToast } from "@/components/providers/toast-provider";
 
 export function DocumentCard({ doc }: { doc: TramDocument }) {
-  const { openPreview, incrementDownload } = useLibrary();
+  const { openPreview, downloadDocument } = useLibrary();
   const { toast } = useToast();
 
-  const handleDownload = () => {
-    incrementDownload(doc.id);
-    toast(`Đang tải xuống: "${doc.title}" (${doc.format})`, "success");
+  const handleDownload = async () => {
+    const win = window.open("", "_blank", "noopener,noreferrer");
+    try {
+      const url = await downloadDocument(doc);
+      if (win) win.location.href = url;
+      else window.location.href = url;
+      toast(`Đang tải xuống: "${doc.title}"${doc.format ? ` (${doc.format})` : ""}`, "success");
+    } catch (err) {
+      win?.close();
+      toast(err instanceof Error ? err.message : "Tải xuống thất bại, thử lại sau.", "info");
+    }
   };
 
   return (
@@ -21,7 +30,7 @@ export function DocumentCard({ doc }: { doc: TramDocument }) {
           <span
             className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${formatBadgeClass(doc.format)}`}
           >
-            {doc.format}
+            {doc.format ?? "Tài liệu"}
           </span>
           <div className="flex items-center gap-1 text-xs font-semibold text-amber-500">
             <Star className="h-3.5 w-3.5 fill-current" />
@@ -29,27 +38,26 @@ export function DocumentCard({ doc }: { doc: TramDocument }) {
           </div>
         </div>
 
-        <div className="mb-1.5 text-[11px] font-semibold text-cobalt-600 dark:text-blue-400">
-          {doc.category}
-        </div>
+        {doc.category && (
+          <div className="mb-1.5 text-[11px] font-semibold text-cobalt-600 dark:text-blue-400">
+            {doc.category}
+          </div>
+        )}
 
-        <h3
-          onClick={() => openPreview(doc.id)}
-          className="line-clamp-2 cursor-pointer font-display text-base font-bold leading-snug text-slate-900 transition group-hover:text-cobalt-600 dark:text-white dark:group-hover:text-blue-400"
-        >
-          {doc.title}
+        <h3 className="line-clamp-2 font-display text-base font-bold leading-snug text-slate-900 transition group-hover:text-cobalt-600 dark:text-white dark:group-hover:text-blue-400">
+          <Link href={doc.slug.startsWith("/") ? doc.slug : `/${doc.slug}`}>{doc.title}</Link>
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-          {doc.desc}
-        </p>
+        {doc.desc && (
+          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+            {doc.desc}
+          </p>
+        )}
       </div>
 
       <div className="mt-5 border-t border-slate-100 pt-4 dark:border-slate-800">
         <div className="mb-3.5 flex items-center justify-between font-mono text-[11px] text-slate-500 dark:text-slate-400">
-          <span>
-            {doc.size} • {doc.pages}
-          </span>
+          <span>{[doc.size, doc.pages].filter(Boolean).join(" • ") || "—"}</span>
           <span className="flex items-center gap-1">
             <Download className="h-3.5 w-3.5" />
             {doc.downloads.toLocaleString("vi-VN")}
@@ -58,7 +66,7 @@ export function DocumentCard({ doc }: { doc: TramDocument }) {
 
         <div className="flex items-center gap-2">
           <button
-            onClick={() => openPreview(doc.id)}
+            onClick={() => openPreview(doc)}
             className="flex-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             Xem trước

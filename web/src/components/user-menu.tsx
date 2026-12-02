@@ -2,13 +2,17 @@
 
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import Link from "next/link";
-import { ChevronDown, LogOut, Settings, UserRound } from "lucide-react";
+import { ChevronDown, Heart, LogOut, ScanSearch, Settings, ShieldCheck, Upload, UserRound } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { useToast } from "@/components/providers/toast-provider";
 
 export function UserMenu() {
-  const { user, logout, openLogin } = useAuth();
+  const { user, isLoading, logout, openLogin } = useAuth();
   const { toast } = useToast();
+
+  if (isLoading) {
+    return <div className="h-9 w-24 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />;
+  }
 
   if (!user) {
     return (
@@ -24,8 +28,8 @@ export function UserMenu() {
 
   const initial = user.name.trim().charAt(0).toUpperCase() || "?";
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     toast("Đã đăng xuất khỏi TramTaiLieu247.", "info");
   };
 
@@ -62,6 +66,48 @@ export function UserMenu() {
               Cài đặt cá nhân
             </Link>
           </DropdownMenu.Item>
+          <DropdownMenu.Item asChild>
+            <Link
+              href="/yeu-thich"
+              className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 outline-none transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              <Heart className="h-4 w-4" />
+              Tài liệu yêu thích
+            </Link>
+          </DropdownMenu.Item>
+          {user.role === "admin" && (
+            <DropdownMenu.Item asChild>
+              <Link
+                href="/dong-gop"
+                className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 outline-none transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <Upload className="h-4 w-4" />
+                Đóng góp tài liệu
+              </Link>
+            </DropdownMenu.Item>
+          )}
+          {["editor", "admin"].includes(user.role ?? "") && (
+            <DropdownMenu.Item asChild>
+              <Link
+                href="/kiem-duyet"
+                className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 outline-none transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <ScanSearch className="h-4 w-4" />
+                Hàng đợi kiểm duyệt
+              </Link>
+            </DropdownMenu.Item>
+          )}
+          {user.role === "admin" && (
+            <DropdownMenu.Item asChild>
+              <Link
+                href="/quan-tri"
+                className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 outline-none transition hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <ShieldCheck className="h-4 w-4" />
+                Trang quản trị
+              </Link>
+            </DropdownMenu.Item>
+          )}
           <DropdownMenu.Item
             onSelect={handleLogout}
             className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 outline-none transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"

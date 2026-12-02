@@ -9,77 +9,118 @@ import {
 } from "react";
 
 export interface AuthUser {
+  id: string;
   name: string;
   email: string;
+  role?: string;
+}
+
+interface RawProfile {
+  user_id?: string;
+  display_name?: string;
+  email?: string;
+  role?: string;
 }
 
 type AuthModal = "login" | "signup" | null;
 
 interface AuthContextValue {
   user: AuthUser | null;
+  isLoading: boolean;
   authModal: AuthModal;
   openLogin: () => void;
   openSignup: () => void;
   closeAuthModal: () => void;
   login: (email: string, password: string) => Promise<void>;
   signup: (name: string, email: string, password: string) => Promise<void>;
-  logout: () => void;
-  updateProfile: (name: string) => void;
+  logout: () => Promise<void>;
+  updateProfile: (name: string) => Promise<void>;
 }
-
-const STORAGE_KEY = "ttl_auth_user";
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
+function mapProfile(p: RawProfile): AuthUser {
+  return {
+    id: p.user_id ?? "",
+    name: p.display_name?.trim() || p.email || "Thành viên",
+    email: p.email ?? "",
+    role: p.role,
+  };
+}
+
+async function parseJson(res: Response) {
+  return res.json().catch(() => ({}));
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [authModal, setAuthModal] = useState<AuthModal>(null);
 
-  // Khôi phục phiên đăng nhập (mock) đã lưu từ lần trước — localStorage chỉ
-  // đọc được phía client nên không thể thực hiện lúc render (SSR).
+  // Phiên đăng nhập sống trong cookie httpOnly do server set — chỉ server
+  // (route /api/auth/me) đọc được, nên phải hỏi qua API chứ không đọc trực
+  // tiếp ở client.
   useEffect(() => {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      try {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setUser(JSON.parse(raw));
-      } catch {
-        window.localStorage.removeItem(STORAGE_KEY);
-      }
-    }
+    let cancelled = false;
+    fetch("/api/auth/me")
+      .then(parseJson)
+      .then((json) => {
+        if (!cancelled) setUser(json.user ? mapProfile(json.user) : null);
+      })
+      .catch(() => {
+        if (!cancelled) setUser(null);
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const persist = (next: AuthUser | null) => {
-    setUser(next);
-    if (next) {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } else {
-      window.localStorage.removeItem(STORAGE_KEY);
-    }
-  };
-
-  // TODO: thay bằng gọi API thật (AUTH.LOGIN / AUTH.REGISTER) khi dev1002-api-center
-  // triển khai xong các endpoint trong tramtailieu247_api_orders_full.md.
-  const login: AuthContextValue["login"] = async (email) => {
-    const name = email.split("@")[0]?.replace(/[._]/g, " ") || "Thành viên";
-    persist({ name: capitalize(name), email });
+  const login: AuthContextValue["login"] = async (email, password) => {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const json = await parseJson(res);
+    if (!res.ok) throw new Error(json.message ?? "Đăng nhập thất bại.");
+    setUser(mapProfile(json.user));
     setAuthModal(null);
   };
 
-  const signup: AuthContextValue["signup"] = async (name, email) => {
-    persist({ name, email });
+  const signup: AuthContextValue["signup"] = async (name, email, password) => {
+    const res = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, display_name: name }),
+    });
+    const json = await parseJson(res);
+    if (!res.ok) throw new Error(json.message ?? "Đăng ký thất bại.");
+    setUser(mapProfile(json.user));
     setAuthModal(null);
   };
 
-  const logout = () => persist(null);
+  const logout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    setUser(null);
+  };
 
-  const updateProfile = (name: string) => {
-    if (!user) return;
-    persist({ ...user, name });
+  const updateProfile = async (name: string) => {
+    const res = await fetch("/api/auth/profile", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ display_name: name }),
+    });
+    const json = await parseJson(res);
+    if (!res.ok) throw new Error(json.message ?? "Cập nhật thất bại.");
+    setUser(mapProfile(json.user));
   };
 
   const value: AuthContextValue = {
     user,
+    isLoading,
     authModal,
     openLogin: () => setAuthModal("login"),
     openSignup: () => setAuthModal("signup"),
@@ -91,14 +132,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-function capitalize(value: string) {
-  return value
-    .split(" ")
-    .filter(Boolean)
-    .map((w) => w[0].toUpperCase() + w.slice(1))
-    .join(" ");
 }
 
 export function useAuth() {

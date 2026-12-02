@@ -38,13 +38,26 @@ function AccountSettings({ user }: { user: AuthUser }) {
   const { updateProfile, logout } = useAuth();
   const { toast } = useToast();
   const [name, setName] = useState(user.name);
+  const [saving, setSaving] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const trimmed = name.trim();
     if (!trimmed) return;
-    updateProfile(trimmed);
-    toast("Đã lưu thay đổi hồ sơ cá nhân.", "success");
+    setSaving(true);
+    try {
+      await updateProfile(trimmed);
+      toast("Đã lưu thay đổi hồ sơ cá nhân.", "success");
+    } catch (err) {
+      toast(err instanceof Error ? err.message : "Lưu thất bại, thử lại sau.", "info");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    await logout();
+    toast("Đã đăng xuất khỏi TramTaiLieu247.", "info");
   };
 
   return (
@@ -94,9 +107,10 @@ function AccountSettings({ user }: { user: AuthUser }) {
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-cobalt-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-cobalt-900"
+            disabled={saving}
+            className="rounded-xl bg-cobalt-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-cobalt-900 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Lưu Thay Đổi
+            {saving ? "Đang lưu..." : "Lưu Thay Đổi"}
           </button>
         </form>
       </div>
@@ -107,7 +121,7 @@ function AccountSettings({ user }: { user: AuthUser }) {
           Vai trò hiện tại: <span className="font-semibold">Thành viên</span>
         </div>
         <button
-          onClick={logout}
+          onClick={handleLogout}
           className="flex items-center gap-1.5 rounded-xl border border-red-200 px-4 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950/40 sm:text-sm"
         >
           <LogOut className="h-4 w-4" />

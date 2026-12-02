@@ -7,16 +7,22 @@ import { useLibrary } from "@/lib/library-context";
 import { useToast } from "@/components/providers/toast-provider";
 
 export function PreviewModal() {
-  const { documents, previewDocId, closePreview, incrementDownload } = useLibrary();
+  const { previewDoc: doc, isPreviewLoading, closePreview, downloadDocument } = useLibrary();
   const { toast } = useToast();
 
-  const doc = documents.find((d) => d.id === previewDocId) ?? null;
-
-  const handleDownload = () => {
+  const handleDownload = async () => {
     if (!doc) return;
-    incrementDownload(doc.id);
-    toast(`Đang tải xuống: "${doc.title}" (${doc.format})`, "success");
-    closePreview();
+    const win = window.open("", "_blank", "noopener,noreferrer");
+    try {
+      const url = await downloadDocument(doc);
+      if (win) win.location.href = url;
+      else window.location.href = url;
+      toast(`Đang tải xuống: "${doc.title}"${doc.format ? ` (${doc.format})` : ""}`, "success");
+      closePreview();
+    } catch (err) {
+      win?.close();
+      toast(err instanceof Error ? err.message : "Tải xuống thất bại, thử lại sau.", "info");
+    }
   };
 
   return (
@@ -34,9 +40,11 @@ export function PreviewModal() {
                   <span
                     className={`rounded-lg px-2.5 py-1 font-mono text-xs font-bold ${formatBadgeClass(doc.format)}`}
                   >
-                    {doc.format}
+                    {doc.format ?? "Tài liệu"}
                   </span>
-                  <span className="font-mono text-xs text-slate-400">#{doc.id}</span>
+                  {isPreviewLoading && (
+                    <span className="text-xs text-slate-400">Đang tải chi tiết...</span>
+                  )}
                 </div>
                 <Dialog.Close asChild>
                   <button
@@ -54,34 +62,48 @@ export function PreviewModal() {
                 </Dialog.Title>
 
                 <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-                  <span className="font-medium text-cobalt-600 dark:text-blue-400">
-                    {doc.category}
-                  </span>
-                  <span>•</span>
-                  <span>Dung lượng: {doc.size}</span>
-                  <span>•</span>
-                  <span>Độ dài: {doc.pages}</span>
-                  <span>•</span>
+                  {doc.category && (
+                    <>
+                      <span className="font-medium text-cobalt-600 dark:text-blue-400">{doc.category}</span>
+                      <span>•</span>
+                    </>
+                  )}
+                  {doc.size && (
+                    <>
+                      <span>Dung lượng: {doc.size}</span>
+                      <span>•</span>
+                    </>
+                  )}
+                  {doc.pages && (
+                    <>
+                      <span>Độ dài: {doc.pages}</span>
+                      <span>•</span>
+                    </>
+                  )}
                   <span>{doc.downloads.toLocaleString("vi-VN")} lượt tải</span>
                 </div>
 
-                <p className="mt-4 rounded-xl border border-slate-200/70 bg-slate-50 p-4 text-sm leading-relaxed text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
-                  {doc.desc}
-                </p>
+                {doc.desc && (
+                  <p className="mt-4 rounded-xl border border-slate-200/70 bg-slate-50 p-4 text-sm leading-relaxed text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
+                    {doc.desc}
+                  </p>
+                )}
 
-                <div className="mt-5">
-                  <h4 className="mb-2.5 font-display text-sm font-bold text-slate-900 dark:text-white">
-                    Mục lục &amp; Nội dung chính trong tệp:
-                  </h4>
-                  <ul className="space-y-2 rounded-xl border border-slate-200 bg-crisppaper p-4 font-mono text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300 sm:text-sm">
-                    {doc.toc.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span className="text-cobalt-600 dark:text-blue-400">▸</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {doc.toc && doc.toc.length > 0 && (
+                  <div className="mt-5">
+                    <h4 className="mb-2.5 font-display text-sm font-bold text-slate-900 dark:text-white">
+                      Mục lục &amp; Nội dung chính trong tệp:
+                    </h4>
+                    <ul className="space-y-2 rounded-xl border border-slate-200 bg-crisppaper p-4 font-mono text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300 sm:text-sm">
+                      {doc.toc.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span className="text-cobalt-600 dark:text-blue-400">▸</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-slate-800/50">

@@ -1,22 +1,22 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Menu, Search, X } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/user-menu";
+import { NotificationBell } from "@/components/notification-bell";
 import { useLibrary, scrollToLibrary } from "@/lib/library-context";
 import { useAuth } from "@/lib/auth-context";
-import { categories } from "@/lib/documents";
-
-const navCategories = categories.slice(0, 4);
 
 export function SiteHeader() {
-  const { searchQuery, setSearchQuery, setActiveCategory } = useLibrary();
+  const { categories, searchQuery, setSearchQuery, setActiveCategory } = useLibrary();
   const { user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navCategories = categories.slice(0, 4);
 
-  const handleNavClick = (category: (typeof navCategories)[number]) => {
+  const handleNavClick = (category: string) => {
     setActiveCategory(category);
     setMobileOpen(false);
     scrollToLibrary();
@@ -53,9 +53,15 @@ export function SiteHeader() {
               {cat}
             </button>
           ))}
+          <Link href="/phan-mem" className="transition hover:text-cobalt-600 dark:hover:text-blue-400">
+            Phần mềm
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="hidden sm:block">
+            <NotificationBell />
+          </div>
           <div className="hidden sm:block">
             <UserMenu />
           </div>
@@ -96,6 +102,13 @@ export function SiteHeader() {
                 {cat}
               </button>
             ))}
+            <Link
+              href="/phan-mem"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-2 py-2.5 text-left transition hover:bg-slate-100 dark:hover:bg-slate-800"
+            >
+              Phần mềm
+            </Link>
           </nav>
           <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-800 sm:hidden">
             <span className="text-xs text-slate-500 dark:text-slate-400">

@@ -1,7 +1,7 @@
 "use client";
 
-import { SearchX } from "lucide-react";
-import { categories, formats, type DocumentFormat } from "@/lib/documents";
+import { AlertTriangle, SearchX } from "lucide-react";
+import { formats, type DocumentFormat } from "@/lib/documents";
 import { useLibrary } from "@/lib/library-context";
 import { DocumentCard } from "@/components/document-card";
 
@@ -15,7 +15,10 @@ const formatPillClass: Record<DocumentFormat | "ALL", string> = {
 
 export function LibrarySection() {
   const {
-    filteredDocuments,
+    documents,
+    categories,
+    isLoading,
+    error,
     activeCategory,
     activeFormat,
     setActiveCategory,
@@ -72,9 +75,13 @@ export function LibrarySection() {
 
       <div className="my-5 flex items-center justify-between">
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          Tìm thấy{" "}
-          <strong className="text-slate-900 dark:text-white">{filteredDocuments.length}</strong>{" "}
-          tài liệu
+          {isLoading ? (
+            "Đang tìm..."
+          ) : (
+            <>
+              Tìm thấy <strong className="text-slate-900 dark:text-white">{documents.length}</strong> tài liệu
+            </>
+          )}
         </p>
         {isFiltered && (
           <button
@@ -86,9 +93,28 @@ export function LibrarySection() {
         )}
       </div>
 
-      {filteredDocuments.length > 0 ? (
+      {isLoading ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredDocuments.map((doc) => (
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div
+              key={i}
+              className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800/60"
+            />
+          ))}
+        </div>
+      ) : error ? (
+        <div className="rounded-2xl border border-red-200 bg-red-50 py-16 text-center dark:border-red-900 dark:bg-red-950/30">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-100 text-red-500 dark:bg-red-900/60">
+            <AlertTriangle className="h-7 w-7" />
+          </div>
+          <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+            Không kết nối được với trạm
+          </h3>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{error}</p>
+        </div>
+      ) : documents.length > 0 ? (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {documents.map((doc) => (
             <DocumentCard key={doc.id} doc={doc} />
           ))}
         </div>
@@ -98,17 +124,21 @@ export function LibrarySection() {
             <SearchX className="h-7 w-7" />
           </div>
           <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-            Không tìm thấy tài liệu khớp từ khóa
+            {isFiltered ? "Không tìm thấy tài liệu khớp từ khóa" : "Trạm chưa có tài liệu nào"}
           </h3>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Thử tìm với từ khóa ngắn gọn hơn hoặc đặt lại bộ lọc định dạng.
+            {isFiltered
+              ? "Thử tìm với từ khóa ngắn gọn hơn hoặc đặt lại bộ lọc định dạng."
+              : "Tài liệu đang được bổ sung, quay lại sau nhé."}
           </p>
-          <button
-            onClick={resetFilters}
-            className="mt-4 rounded-xl bg-cobalt-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-cobalt-900"
-          >
-            Xem tất cả tài liệu
-          </button>
+          {isFiltered && (
+            <button
+              onClick={resetFilters}
+              className="mt-4 rounded-xl bg-cobalt-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-cobalt-900"
+            >
+              Xem tất cả tài liệu
+            </button>
+          )}
         </div>
       )}
     </main>
