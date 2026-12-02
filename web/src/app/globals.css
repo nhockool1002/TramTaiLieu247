@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cobalt-900: #1e3a8a;
+  --color-cobalt-600: #2563eb;
+  --color-cobalt-500: #3b82f6;
+
+  --color-solar-500: #f59e0b;
+  --color-solar-400: #fbbf24;
+
+  --color-mint-600: #0d9488;
+  --color-mint-500: #14b8a6;
+
+  --color-slateink: #0f172a;
+  --color-crisppaper: #f8fafc;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --animate-fade-in: fade-in 0.2s ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-cobalt-600);
+  color: white;
+}
