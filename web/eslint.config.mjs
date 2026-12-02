@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored static assets (e.g. pdfjs-dist's worker, copied verbatim into
+    // public/ so it loads without bundler-specific asset resolution).
+    "public/**",
   ]),
 ]);
 

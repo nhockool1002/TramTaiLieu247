@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, UploadCloud } from "lucide-react";
+import { CheckCircle2, ImageOff, Loader2, UploadCloud } from "lucide-react";
 import { useToast } from "@/components/providers/toast-provider";
 import { RoleGuard } from "@/components/role-guard";
 import { createUploadUrl, createDocument, fetchTaxonomy, ApiClientError } from "@/lib/api-client";
 import type { TaxonomyNode } from "@/lib/taxonomy";
+import { generatePdfThumbnail } from "@/lib/pdf-thumbnail";
 
 function SubmitDocumentForm() {
   const { toast } = useToast();
@@ -23,9 +24,48 @@ function SubmitDocumentForm() {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{ id: string; status: string } | null>(null);
 
+  const [coverBlob, setCoverBlob] = useState<Blob | null>(null);
+  const [coverPreviewUrl, setCoverPreviewUrl] = useState<string | null>(null);
+  const [generatingCover, setGeneratingCover] = useState(false);
+
   useEffect(() => {
     fetchTaxonomy().then(setTaxonomy).catch(() => {});
   }, []);
+
+  // Auto cover: for PDFs we can rasterize page 1 client-side (pdf.js) and use
+  // it as the document's thumbnail. DOCX/PPTX have no reliable browser-side
+  // page renderer, so they fall back to the generic format icon everywhere
+  // else in the UI — no cover_image_r2_key is sent for those.
+  useEffect(() => {
+    if (!file || file.type !== "application/pdf") {
+      return;
+    }
+
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) setGeneratingCover(true);
+    });
+    generatePdfThumbnail(file).then((blob) => {
+      if (cancelled) return;
+      setGeneratingCover(false);
+      if (!blob) return;
+      setCoverBlob(blob);
+      setCoverPreviewUrl((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return URL.createObjectURL(blob);
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      setGeneratingCover(false);
+      setCoverBlob(null);
+      setCoverPreviewUrl((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return null;
+      });
+    };
+  }, [file]);
 
   const subjects = taxonomy.find((n) => n.name === level)?.children ?? [];
 
@@ -41,6 +81,18 @@ function SubmitDocumentForm() {
       const putRes = await fetch(uploadUrl, { method: "PUT", body: file, headers: { "Content-Type": file.type } });
       if (!putRes.ok) throw new Error("Tải file lên kho lưu trữ thất bại.");
 
+      let coverImageR2Key: string | undefined;
+      if (coverBlob) {
+        const cover = await createUploadUrl({ name: "cover.png", size: coverBlob.size, type: "image/png" });
+        const coverPutRes = await fetch(cover.uploadUrl, {
+          method: "PUT",
+          body: coverBlob,
+          headers: { "Content-Type": "image/png" },
+        });
+        if (coverPutRes.ok) coverImageR2Key = cover.r2Key;
+        // Non-fatal: a failed cover upload just leaves the document without one.
+      }
+
       const doc = await createDocument({
         title: title.trim(),
         description: description.trim(),
@@ -50,6 +102,7 @@ function SubmitDocumentForm() {
         schoolYear: schoolYear.trim() || undefined,
         hasAnswer,
         r2Key,
+        coverImageR2Key,
         sourceName: sourceName.trim() || undefined,
         sourceUrl: sourceUrl.trim() || undefined,
       });
@@ -106,6 +159,29 @@ function SubmitDocumentForm() {
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
             className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-cobalt-600 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white dark:text-slate-300"
           />
+          {file && (
+            <div className="mt-3 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/60">
+              <div className="flex h-20 w-16 flex-none items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
+                {generatingCover ? (
+                  <Loader2 className="h-5 w-5 animate-spin text-slate-400" />
+                ) : coverPreviewUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- local object URL, not a remote image
+                  <img src={coverPreviewUrl} alt="Ảnh bìa tự động từ trang 1" className="h-full w-full object-cover" />
+                ) : (
+                  <ImageOff className="h-5 w-5 text-slate-300 dark:text-slate-600" />
+                )}
+              </div>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {file.type === "application/pdf"
+                  ? generatingCover
+                    ? "Đang tạo ảnh bìa từ trang đầu tiên..."
+                    : coverPreviewUrl
+                      ? "Ảnh bìa tự động tạo từ trang đầu tiên của PDF."
+                      : "Không tạo được ảnh bìa tự động — tài liệu vẫn gửi bình thường."
+                  : "Chỉ tự động tạo ảnh bìa cho file PDF. DOCX/PPTX dùng icon định dạng mặc định."}
+              </p>
+            </div>
+          )}
         </div>
         <div>
           <label className="mb-1 block text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">
