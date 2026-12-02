@@ -4,12 +4,18 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import {
+  ArrowRight,
+  BookOpen,
   Download,
   FileWarning,
   FileX,
+  HardDrive,
   History,
+  Layers,
+  Lock,
   MessageSquare,
   ShieldCheck,
+  Tag,
 } from "lucide-react";
 import { formatBadgeClass, type TramDocument } from "@/lib/documents";
 import {
@@ -28,6 +34,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useToast } from "@/components/providers/toast-provider";
 import { FavoriteButton } from "@/components/favorite-button";
 import { StarRatingDisplay, StarRatingInput } from "@/components/star-rating";
+import { DocumentThumbnail } from "@/components/document-thumbnail";
 
 export default function DocumentDetailPage() {
   const params = useParams<{ slug: string[] }>();
@@ -154,20 +161,19 @@ export default function DocumentDetailPage() {
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
         <div>
-          {doc.coverImageUrl && (
-            // eslint-disable-next-line @next/next/no-img-element -- R2-hosted, domain not known ahead of time
-            <img
-              src={doc.coverImageUrl}
-              alt={doc.title}
-              className="mb-4 h-64 w-full rounded-2xl border border-slate-200 object-cover dark:border-slate-800"
-            />
-          )}
+          <div className="mb-5 animate-fade-in">
+            <DocumentThumbnail doc={doc} size="lg" />
+          </div>
+
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${formatBadgeClass(doc.format)}`}>
               {doc.format ?? "Tài liệu"}
             </span>
             {doc.category && (
-              <span className="text-xs font-semibold text-cobalt-600 dark:text-blue-400">{doc.category}</span>
+              <span className="flex items-center gap-1 rounded-lg bg-cobalt-600/10 px-2.5 py-1 text-xs font-semibold text-cobalt-600 dark:bg-blue-400/10 dark:text-blue-400">
+                <Tag className="h-3 w-3" />
+                {doc.category}
+              </span>
             )}
             {doc.status && doc.status !== "published" && (
               <span className="rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-600 dark:bg-amber-950/40 dark:text-amber-400">
@@ -180,13 +186,24 @@ export default function DocumentDetailPage() {
             {doc.title}
           </h1>
 
-          <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
             <StarRatingDisplay value={ratingAvg} count={ratingCount || undefined} />
-            <span className="flex items-center gap-1">
-              <Download className="h-4 w-4" />
+            <span className="flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium dark:bg-slate-800">
+              <Download className="h-3.5 w-3.5" />
               {doc.downloads.toLocaleString("vi-VN")} lượt tải
             </span>
-            {(doc.size || doc.pages) && <span>{[doc.size, doc.pages].filter(Boolean).join(" • ")}</span>}
+            {doc.size && (
+              <span className="flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium dark:bg-slate-800">
+                <HardDrive className="h-3.5 w-3.5" />
+                {doc.size}
+              </span>
+            )}
+            {doc.pages && (
+              <span className="flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium dark:bg-slate-800">
+                <Layers className="h-3.5 w-3.5" />
+                {doc.pages}
+              </span>
+            )}
           </div>
 
           {doc.desc && (
@@ -214,9 +231,9 @@ export default function DocumentDetailPage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <button
               onClick={handleDownload}
-              className="flex items-center gap-1.5 rounded-xl bg-cobalt-600 px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:bg-cobalt-900"
+              className="group flex items-center gap-1.5 rounded-xl bg-cobalt-600 px-5 py-2.5 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-cobalt-900 hover:shadow-lg active:translate-y-0"
             >
-              <Download className="h-4 w-4" />
+              <Download className="h-4 w-4 transition group-hover:translate-y-0.5" />
               Tải Tài Liệu Ngay
             </button>
             <FavoriteButton docId={doc.id} />
@@ -305,26 +322,54 @@ export default function DocumentDetailPage() {
           </div>
         </div>
 
-        <aside>
+        <aside className="space-y-5">
           {related.length > 0 && (
             <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
-              <h2 className="mb-3 font-display text-sm font-bold text-slate-900 dark:text-white">
+              <h2 className="mb-3 flex items-center gap-1.5 font-display text-sm font-bold text-slate-900 dark:text-white">
+                <BookOpen className="h-4 w-4 text-cobalt-600 dark:text-blue-400" />
                 Tài liệu liên quan
               </h2>
-              <ul className="space-y-2.5">
-                {related.map((r) => (
+              <ul className="space-y-2">
+                {related.map((r, i) => (
                   <li key={r.id}>
                     <Link
                       href={r.slug.startsWith("/") ? r.slug : `/${r.slug}`}
-                      className="line-clamp-2 text-sm text-cobalt-600 hover:underline dark:text-blue-400"
+                      className="group flex items-start gap-2.5 rounded-xl border border-transparent p-2 transition hover:border-slate-200 hover:bg-slate-50 dark:hover:border-slate-700 dark:hover:bg-slate-800/60"
                     >
-                      {r.title}
+                      <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-cobalt-600/10 text-xs font-bold text-cobalt-600 dark:bg-blue-400/10 dark:text-blue-400">
+                        {i + 1}
+                      </span>
+                      <span className="line-clamp-2 flex-1 text-sm text-slate-700 group-hover:text-cobalt-600 dark:text-slate-300 dark:group-hover:text-blue-400">
+                        {r.title}
+                      </span>
+                      <ArrowRight className="mt-1 h-3.5 w-3.5 flex-none text-slate-300 opacity-0 transition group-hover:translate-x-0.5 group-hover:text-cobalt-600 group-hover:opacity-100 dark:text-slate-600 dark:group-hover:text-blue-400" />
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
           )}
+
+          <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-mint-600/5 to-cobalt-600/5 p-4 dark:border-slate-800 dark:from-teal-400/5 dark:to-blue-400/5">
+            <h2 className="mb-3 flex items-center gap-1.5 font-display text-sm font-bold text-slate-900 dark:text-white">
+              <ShieldCheck className="h-4 w-4 text-mint-600 dark:text-teal-400" />
+              An toàn &amp; đáng tin cậy
+            </h2>
+            <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
+              <li className="flex items-center gap-2">
+                <ShieldCheck className="h-3.5 w-3.5 flex-none text-mint-600 dark:text-teal-400" />
+                Đã quét an toàn, không mã độc
+              </li>
+              <li className="flex items-center gap-2">
+                <Lock className="h-3.5 w-3.5 flex-none text-mint-600 dark:text-teal-400" />
+                Tải xuống trực tiếp, không chuyển hướng
+              </li>
+              <li className="flex items-center gap-2">
+                <History className="h-3.5 w-3.5 flex-none text-mint-600 dark:text-teal-400" />
+                Có kiểm duyệt &amp; lịch sử minh bạch
+              </li>
+            </ul>
+          </div>
         </aside>
       </div>
     </main>

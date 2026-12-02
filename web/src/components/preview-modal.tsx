@@ -5,6 +5,7 @@ import { Download, ShieldCheck, X } from "lucide-react";
 import { formatBadgeClass } from "@/lib/documents";
 import { useLibrary } from "@/lib/library-context";
 import { useToast } from "@/components/providers/toast-provider";
+import { DocumentThumbnail } from "@/components/document-thumbnail";
 
 export function PreviewModal() {
   const { previewDoc: doc, isPreviewLoading, closePreview, downloadDocument } = useLibrary();
@@ -57,14 +58,9 @@ export function PreviewModal() {
               </div>
 
               <div className="max-h-[70vh] overflow-y-auto p-6">
-                {doc.coverImageUrl && (
-                  // eslint-disable-next-line @next/next/no-img-element -- R2-hosted, domain not known ahead of time
-                  <img
-                    src={doc.coverImageUrl}
-                    alt={doc.title}
-                    className="mb-4 h-48 w-full rounded-xl border border-slate-200 object-cover dark:border-slate-800"
-                  />
-                )}
+                <div className="mb-4">
+                  <DocumentThumbnail doc={doc} size="sm" />
+                </div>
                 <Dialog.Title className="font-display text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
                   {doc.title}
                 </Dialog.Title>

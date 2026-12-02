@@ -5,6 +5,7 @@ import { Download, Star } from "lucide-react";
 import { formatBadgeClass, type TramDocument } from "@/lib/documents";
 import { useLibrary } from "@/lib/library-context";
 import { useToast } from "@/components/providers/toast-provider";
+import { DocumentThumbnail } from "@/components/document-thumbnail";
 
 export function DocumentCard({ doc }: { doc: TramDocument }) {
   const { openPreview, downloadDocument } = useLibrary();
@@ -26,6 +27,10 @@ export function DocumentCard({ doc }: { doc: TramDocument }) {
   return (
     <article className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cobalt-500/50 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900">
       <div>
+        <div className="mb-3.5">
+          <DocumentThumbnail doc={doc} size="sm" />
+        </div>
+
         <div className="mb-3.5 flex items-center justify-between gap-2">
           <span
             className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${formatBadgeClass(doc.format)}`}
