@@ -57,6 +57,14 @@ export function PreviewModal() {
               </div>
 
               <div className="max-h-[70vh] overflow-y-auto p-6">
+                {doc.coverImageUrl && (
+                  // eslint-disable-next-line @next/next/no-img-element -- R2-hosted, domain not known ahead of time
+                  <img
+                    src={doc.coverImageUrl}
+                    alt={doc.title}
+                    className="mb-4 h-48 w-full rounded-xl border border-slate-200 object-cover dark:border-slate-800"
+                  />
+                )}
                 <Dialog.Title className="font-display text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">
                   {doc.title}
                 </Dialog.Title>
@@ -109,7 +117,7 @@ export function PreviewModal() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-slate-800/50">
                 <span className="flex items-center gap-1 text-xs font-medium text-mint-600 dark:text-teal-400">
                   <ShieldCheck className="h-4 w-4" />
-                  Đã quét an toàn • Tải trực tiếp không quảng cáo
+                  Đã quét an toàn
                 </span>
                 <div className="flex items-center gap-2">
                   <Dialog.Close asChild>

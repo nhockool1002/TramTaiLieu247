@@ -154,6 +154,14 @@ export default function DocumentDetailPage() {
     <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
         <div>
+          {doc.coverImageUrl && (
+            // eslint-disable-next-line @next/next/no-img-element -- R2-hosted, domain not known ahead of time
+            <img
+              src={doc.coverImageUrl}
+              alt={doc.title}
+              className="mb-4 h-64 w-full rounded-2xl border border-slate-200 object-cover dark:border-slate-800"
+            />
+          )}
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${formatBadgeClass(doc.format)}`}>
               {doc.format ?? "Tài liệu"}
