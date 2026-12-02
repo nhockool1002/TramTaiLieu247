@@ -8,17 +8,21 @@ import {
   type ReactNode,
 } from "react";
 import type { DocumentFormat, TramDocument } from "@/lib/documents";
+import type { TaxonomyNode } from "@/lib/taxonomy";
 import { searchDocuments, getDocumentDetail, requestDownload, fetchTaxonomy } from "@/lib/api-client";
 
 interface LibraryContextValue {
   documents: TramDocument[];
   isLoading: boolean;
   error: string | null;
+  taxonomy: TaxonomyNode[];
   categories: string[];
   activeCategory: string | "ALL";
+  activeSubject: string | null;
   activeFormat: DocumentFormat | "ALL";
   searchQuery: string;
   setActiveCategory: (category: string | "ALL") => void;
+  setActiveSubject: (subject: string | null) => void;
   setActiveFormat: (format: DocumentFormat | "ALL") => void;
   setSearchQuery: (value: string) => void;
   resetFilters: () => void;
@@ -36,16 +40,24 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
   const [documents, setDocuments] = useState<TramDocument[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [taxonomy, setTaxonomy] = useState<TaxonomyNode[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
-  const [activeCategory, setActiveCategory] = useState<string | "ALL">("ALL");
+  const [activeCategory, setActiveCategoryState] = useState<string | "ALL">("ALL");
+  const [activeSubject, setActiveSubject] = useState<string | null>(null);
   const [activeFormat, setActiveFormat] = useState<DocumentFormat | "ALL">("ALL");
   const [searchQuery, setSearchQuery] = useState("");
   const [previewDoc, setPreviewDoc] = useState<TramDocument | null>(null);
   const [isPreviewLoading, setIsPreviewLoading] = useState(false);
 
+  const setActiveCategory = (category: string | "ALL") => {
+    setActiveCategoryState(category);
+    setActiveSubject(null);
+  };
+
   useEffect(() => {
     fetchTaxonomy()
       .then((nodes) => {
+        setTaxonomy(nodes);
         const topLevel = nodes.filter((n) => n.level === 1 && n.name).map((n) => n.name);
         setCategories(topLevel);
       })
@@ -62,6 +74,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       searchDocuments({
         q: searchQuery.trim() || undefined,
         category: activeCategory !== "ALL" ? activeCategory : undefined,
+        subject: activeSubject ?? undefined,
         format: activeFormat !== "ALL" ? activeFormat : undefined,
       })
         .then((res) => {
@@ -82,7 +95,7 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
       cancelled = true;
       clearTimeout(handle);
     };
-  }, [searchQuery, activeCategory, activeFormat]);
+  }, [searchQuery, activeCategory, activeSubject, activeFormat]);
 
   const openPreview = (doc: TramDocument) => {
     setPreviewDoc(doc);
@@ -120,17 +133,21 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
     setSearchQuery("");
   };
 
-  const isFiltered = activeCategory !== "ALL" || activeFormat !== "ALL" || searchQuery.trim() !== "";
+  const isFiltered =
+    activeCategory !== "ALL" || activeSubject !== null || activeFormat !== "ALL" || searchQuery.trim() !== "";
 
   const value: LibraryContextValue = {
     documents,
     isLoading,
     error,
+    taxonomy,
     categories,
     activeCategory,
+    activeSubject,
     activeFormat,
     searchQuery,
     setActiveCategory,
+    setActiveSubject,
     setActiveFormat,
     setSearchQuery,
     resetFilters,

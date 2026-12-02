@@ -6,12 +6,13 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const q = searchParams.get("q") ?? undefined;
   const category = searchParams.get("category") ?? undefined;
+  const subject = searchParams.get("subject") ?? undefined;
   const format = searchParams.get("format") ?? undefined;
   const page = searchParams.get("page") ?? undefined;
 
   try {
     const data = await callTramApi("GET", "/documents", {
-      query: { q, category, format, page },
+      query: { q, category, subject, format, page },
     });
     return NextResponse.json({ data });
   } catch (err) {

@@ -55,6 +55,7 @@ export interface SearchResult {
 export interface SearchParams {
   q?: string;
   category?: string;
+  subject?: string;
   format?: string;
   page?: number;
 }
@@ -63,6 +64,7 @@ export async function searchDocuments(params: SearchParams): Promise<SearchResul
   const qs = new URLSearchParams();
   if (params.q) qs.set("q", params.q);
   if (params.category) qs.set("category", params.category);
+  if (params.subject) qs.set("subject", params.subject);
   if (params.format) qs.set("format", params.format);
   if (params.page) qs.set("page", String(params.page));
 

@@ -1,9 +1,10 @@
 "use client";
 
-import { AlertTriangle, SearchX } from "lucide-react";
+import { AlertTriangle, ArrowLeft, SearchX } from "lucide-react";
 import { formats, type DocumentFormat } from "@/lib/documents";
 import { useLibrary } from "@/lib/library-context";
 import { DocumentCard } from "@/components/document-card";
+import { CategorySections } from "@/components/category-sections";
 
 const formatPillClass: Record<DocumentFormat | "ALL", string> = {
   ALL: "bg-slate-900 text-white dark:bg-white dark:text-slate-900",
@@ -16,16 +17,26 @@ const formatPillClass: Record<DocumentFormat | "ALL", string> = {
 export function LibrarySection() {
   const {
     documents,
+    taxonomy,
     categories,
     isLoading,
     error,
     activeCategory,
+    activeSubject,
     activeFormat,
+    searchQuery,
     setActiveCategory,
+    setActiveSubject,
     setActiveFormat,
     isFiltered,
     resetFilters,
   } = useLibrary();
+
+  const hasSections =
+    activeSubject === null &&
+    searchQuery.trim() === "" &&
+    activeCategory !== "ALL" &&
+    taxonomy.some((n) => n.level === 1 && n.name === activeCategory && n.children.length > 0);
 
   return (
     <main id="document-library" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -74,15 +85,29 @@ export function LibrarySection() {
       </div>
 
       <div className="my-5 flex items-center justify-between">
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          {isLoading ? (
-            "Đang tìm..."
-          ) : (
-            <>
-              Tìm thấy <strong className="text-slate-900 dark:text-white">{documents.length}</strong> tài liệu
-            </>
-          )}
-        </p>
+        {activeSubject ? (
+          <button
+            onClick={() => setActiveSubject(null)}
+            className="flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-cobalt-600 dark:text-slate-300 dark:hover:text-blue-400"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {activeCategory} / {activeSubject}
+          </button>
+        ) : hasSections ? (
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            Duyệt theo chủ đề trong <strong className="text-slate-900 dark:text-white">{activeCategory}</strong>
+          </p>
+        ) : (
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            {isLoading ? (
+              "Đang tìm..."
+            ) : (
+              <>
+                Tìm thấy <strong className="text-slate-900 dark:text-white">{documents.length}</strong> tài liệu
+              </>
+            )}
+          </p>
+        )}
         {isFiltered && (
           <button
             onClick={resetFilters}
@@ -93,7 +118,14 @@ export function LibrarySection() {
         )}
       </div>
 
-      {isLoading ? (
+      {hasSections ? (
+        <CategorySections
+          taxonomy={taxonomy}
+          category={activeCategory}
+          format={activeFormat}
+          onSelectSubject={setActiveSubject}
+        />
+      ) : isLoading ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <div
