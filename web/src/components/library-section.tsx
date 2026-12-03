@@ -5,6 +5,7 @@ import { formats, type DocumentFormat } from "@/lib/documents";
 import { useLibrary } from "@/lib/library-context";
 import { DocumentCard } from "@/components/document-card";
 import { CategorySections } from "@/components/category-sections";
+import { HomeCategoryCarousels } from "@/components/home-category-carousels";
 
 const formatPillClass: Record<DocumentFormat | "ALL", string> = {
   ALL: "bg-slate-900 text-white dark:bg-white dark:text-slate-900",
@@ -37,6 +38,12 @@ export function LibrarySection() {
     searchQuery.trim() === "" &&
     activeCategory !== "ALL" &&
     taxonomy.some((n) => n.level === 1 && n.name === activeCategory && n.children.length > 0);
+
+  // Default landing view (no category/subject/search picked yet): feature
+  // curated per-category carousels instead of one flat, unsorted grid of
+  // every document. Picking a category tab, drilling into a subject, or
+  // searching all fall through to the existing behavior below.
+  const showHomeCarousels = activeCategory === "ALL" && activeSubject === null && searchQuery.trim() === "";
 
   return (
     <main id="document-library" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -97,6 +104,8 @@ export function LibrarySection() {
           <p className="text-sm text-slate-600 dark:text-slate-400">
             Duyệt theo chủ đề trong <strong className="text-slate-900 dark:text-white">{activeCategory}</strong>
           </p>
+        ) : showHomeCarousels ? (
+          <p className="text-sm text-slate-600 dark:text-slate-400">Khám phá tài liệu theo danh mục</p>
         ) : (
           <p className="text-sm text-slate-600 dark:text-slate-400">
             {isLoading ? (
@@ -118,7 +127,9 @@ export function LibrarySection() {
         )}
       </div>
 
-      {hasSections ? (
+      {showHomeCarousels ? (
+        <HomeCategoryCarousels taxonomy={taxonomy} format={activeFormat} />
+      ) : hasSections ? (
         <CategorySections
           taxonomy={taxonomy}
           category={activeCategory}

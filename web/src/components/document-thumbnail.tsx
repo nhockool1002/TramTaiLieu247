@@ -3,19 +3,94 @@
 import { Eye, FileSpreadsheet, FileText, Presentation, Sparkles } from "lucide-react";
 import type { DocumentFormat, TramDocument } from "@/lib/documents";
 
-const FORMAT_PREVIEW: Record<DocumentFormat, { gradient: string; icon: typeof FileText }> = {
-  PDF: { gradient: "from-red-500 to-rose-600", icon: FileText },
-  DOCX: { gradient: "from-blue-500 to-cobalt-600", icon: FileText },
-  XLSX: { gradient: "from-emerald-500 to-teal-600", icon: FileSpreadsheet },
-  PPTX: { gradient: "from-orange-500 to-amber-600", icon: Presentation },
+type PatternKind = "stripes" | "dots" | "grid" | "blobs";
+type IconShape = "squircle" | "circle";
+
+interface ThumbVariant {
+  gradient: string;
+  pattern: PatternKind;
+  iconShape: IconShape;
+}
+
+// A handful of curated looks per format (not one fixed color) so a page full
+// of same-format cards (e.g. a whole carousel of PDFs) doesn't read as a wall
+// of identical colored boxes. Picked deterministically per document (below),
+// so the same document always renders the same look across renders/pages.
+const FORMAT_VARIANTS: Record<DocumentFormat, { icon: typeof FileText; variants: ThumbVariant[] }> = {
+  PDF: {
+    icon: FileText,
+    variants: [
+      { gradient: "from-red-500 to-rose-600", pattern: "stripes", iconShape: "squircle" },
+      { gradient: "from-rose-600 to-pink-600", pattern: "dots", iconShape: "circle" },
+      { gradient: "from-orange-500 via-red-600 to-rose-700", pattern: "blobs", iconShape: "squircle" },
+      { gradient: "from-red-700 to-rose-900", pattern: "grid", iconShape: "circle" },
+    ],
+  },
+  DOCX: {
+    icon: FileText,
+    variants: [
+      { gradient: "from-blue-500 to-cobalt-600", pattern: "stripes", iconShape: "squircle" },
+      { gradient: "from-sky-500 to-blue-700", pattern: "dots", iconShape: "circle" },
+      { gradient: "from-indigo-500 via-blue-600 to-cobalt-700", pattern: "blobs", iconShape: "squircle" },
+      { gradient: "from-cobalt-600 to-indigo-800", pattern: "grid", iconShape: "circle" },
+    ],
+  },
+  XLSX: {
+    icon: FileSpreadsheet,
+    variants: [
+      { gradient: "from-emerald-500 to-teal-600", pattern: "stripes", iconShape: "squircle" },
+      { gradient: "from-teal-500 to-cyan-600", pattern: "dots", iconShape: "circle" },
+      { gradient: "from-green-500 via-emerald-600 to-teal-700", pattern: "blobs", iconShape: "squircle" },
+      { gradient: "from-teal-700 to-emerald-900", pattern: "grid", iconShape: "circle" },
+    ],
+  },
+  PPTX: {
+    icon: Presentation,
+    variants: [
+      { gradient: "from-orange-500 to-amber-600", pattern: "stripes", iconShape: "squircle" },
+      { gradient: "from-amber-500 to-orange-700", pattern: "dots", iconShape: "circle" },
+      { gradient: "from-yellow-500 via-orange-600 to-red-500", pattern: "blobs", iconShape: "squircle" },
+      { gradient: "from-orange-700 to-amber-900", pattern: "grid", iconShape: "circle" },
+    ],
+  },
 };
+
+const PATTERN_STYLE: Record<PatternKind, React.CSSProperties> = {
+  stripes: {
+    backgroundImage:
+      "repeating-linear-gradient(45deg, rgba(255,255,255,0.4) 0px, rgba(255,255,255,0.4) 1px, transparent 1px, transparent 28px)",
+  },
+  dots: {
+    backgroundImage: "radial-gradient(rgba(255,255,255,0.45) 1.5px, transparent 1.5px)",
+    backgroundSize: "14px 14px",
+  },
+  grid: {
+    backgroundImage:
+      "linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px)",
+    backgroundSize: "20px 20px",
+  },
+  blobs: {
+    backgroundImage:
+      "radial-gradient(circle at 15% 20%, rgba(255,255,255,0.28), transparent 40%), radial-gradient(circle at 85% 85%, rgba(255,255,255,0.2), transparent 45%)",
+  },
+};
+
+// Simple deterministic string hash (djb2-ish) — same document always picks
+// the same variant, different documents spread across the palette.
+function pickVariant<T>(seed: string, variants: T[]): T {
+  let h = 5381;
+  for (let i = 0; i < seed.length; i++) {
+    h = (h * 33 + seed.charCodeAt(i)) | 0;
+  }
+  return variants[Math.abs(h) % variants.length];
+}
 
 const SIZES = {
   sm: {
-    box: "h-32",
+    box: "h-28",
     rounded: "rounded-xl",
-    ring: "h-12 w-10",
-    icon: "h-6 w-6",
+    ring: "h-11 w-9",
+    icon: "h-5 w-5",
     sparkle: "right-2.5 top-2.5 h-3.5 w-3.5",
   },
   lg: {
@@ -27,10 +102,11 @@ const SIZES = {
   },
 };
 
-// No document in the current seed data has cover_image_url set yet, so this
-// placeholder (icon + format-colored gradient, no real page content) is what
-// renders almost everywhere — it exists to give every card/hero a consistent
-// visual anchor instead of a blank/text-only box, not to fake a real preview.
+// Most documents don't have cover_image_url set yet, so this placeholder
+// (icon + format-colored gradient + decorative pattern, no real page content)
+// is what renders in that case — it exists to give every card/hero a varied,
+// consistent visual anchor instead of a blank/text-only box or a monotonous
+// single flat color repeated across every card of the same format.
 export function DocumentThumbnail({ doc, size = "sm" }: { doc: TramDocument; size?: "sm" | "lg" }) {
   const s = SIZES[size];
 
@@ -61,24 +137,21 @@ export function DocumentThumbnail({ doc, size = "sm" }: { doc: TramDocument; siz
     );
   }
 
-  const meta = doc.format ? FORMAT_PREVIEW[doc.format] : undefined;
-  const Icon = meta?.icon ?? FileText;
-  const gradient = meta?.gradient ?? "from-slate-400 to-slate-500";
+  const seed = doc.id || doc.slug || doc.title;
+  const formatMeta = doc.format ? FORMAT_VARIANTS[doc.format] : undefined;
+  const Icon = formatMeta?.icon ?? FileText;
+  const variant = formatMeta ? pickVariant(seed, formatMeta.variants) : undefined;
+  const gradient = variant?.gradient ?? "from-slate-400 to-slate-500";
+  const iconShape = variant?.iconShape === "circle" ? "rounded-full" : "rounded-2xl";
 
   return (
     <div
       className={`relative flex ${s.box} w-full flex-col items-center justify-center overflow-hidden ${s.rounded} bg-gradient-to-br ${gradient} shadow-sm`}
     >
-      <div
-        className="absolute inset-0 opacity-[0.15]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(0deg, rgba(255,255,255,0.4) 0px, rgba(255,255,255,0.4) 1px, transparent 1px, transparent 28px)",
-        }}
-      />
+      <div className="absolute inset-0 opacity-[0.15]" style={variant ? PATTERN_STYLE[variant.pattern] : undefined} />
       <Sparkles className={`absolute ${s.sparkle} text-white/40`} />
       <div
-        className={`relative flex ${s.ring} items-center justify-center rounded-2xl bg-white/15 shadow-lg ring-1 ring-white/30 backdrop-blur-sm`}
+        className={`relative flex ${s.ring} items-center justify-center ${iconShape} bg-white/15 shadow-lg ring-1 ring-white/30 backdrop-blur-sm`}
       >
         <Icon className={`${s.icon} text-white`} strokeWidth={1.5} />
       </div>
