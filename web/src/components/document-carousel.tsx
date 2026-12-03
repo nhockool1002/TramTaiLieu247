@@ -79,34 +79,59 @@ export function DocumentCarousel({
   };
 
   const visible = items.slice(pageIndex * PAGE_SIZE, pageIndex * PAGE_SIZE + PAGE_SIZE);
+  const pageCount = total !== null ? Math.max(1, Math.ceil(total / PAGE_SIZE)) : 0;
+  const progressPct = pageCount > 0 ? ((pageIndex + 1) / pageCount) * 100 : 0;
 
   return (
     <div>
-      <div className="mb-3 flex items-center justify-end gap-2">
-        {total !== null && total > 0 && (
-          <span className="mr-auto text-xs text-slate-400 dark:text-slate-500">
-            {Math.min(pageIndex * PAGE_SIZE + 1, total)}–{Math.min((pageIndex + 1) * PAGE_SIZE, total)} / {total}
-          </span>
-        )}
-        <button
-          type="button"
-          onClick={goPrev}
-          disabled={!canPrev}
-          aria-label="Trang trước"
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:border-cobalt-600 hover:text-cobalt-600 disabled:cursor-not-allowed disabled:opacity-30 dark:border-slate-700 dark:text-slate-400 dark:hover:border-blue-400 dark:hover:text-blue-400"
-        >
-          <ChevronLeft className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          onClick={goNext}
-          disabled={!canNext || loadingMore}
-          aria-label="Trang tiếp theo"
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:border-cobalt-600 hover:text-cobalt-600 disabled:cursor-not-allowed disabled:opacity-30 dark:border-slate-700 dark:text-slate-400 dark:hover:border-blue-400 dark:hover:text-blue-400"
-        >
-          <ChevronRight className="h-4 w-4" />
-        </button>
-      </div>
+      {status === "ok" && total !== null && total > 0 && (
+        <div className="mb-4 flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2 dark:border-slate-800 dark:bg-slate-800/30">
+          <div className="min-w-0">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span className="font-semibold text-slate-800 dark:text-slate-100">
+                {Math.min(pageIndex * PAGE_SIZE + 1, total)}–{Math.min((pageIndex + 1) * PAGE_SIZE, total)}
+              </span>{" "}
+              trên {total} tài liệu
+            </p>
+            <div className="mt-1.5 hidden h-1 w-32 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700 sm:block">
+              <div
+                className="h-full rounded-full bg-cobalt-600 transition-all duration-300 dark:bg-blue-400"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-2.5">
+            <span className="hidden text-xs font-semibold text-slate-400 dark:text-slate-500 sm:inline">
+              Trang {pageIndex + 1}/{pageCount}
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={goPrev}
+                disabled={!canPrev}
+                aria-label="Trang trước"
+                className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-slate-500 shadow-sm ring-1 ring-slate-200 transition hover:text-cobalt-600 hover:ring-cobalt-600 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:text-slate-500 disabled:hover:ring-slate-200 dark:bg-slate-900 dark:text-slate-400 dark:ring-slate-700 dark:hover:text-blue-400 dark:hover:ring-blue-400"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                disabled={!canNext || loadingMore}
+                aria-label="Trang tiếp theo"
+                className="flex h-8 w-8 items-center justify-center rounded-lg bg-cobalt-600 text-white shadow-sm transition hover:bg-cobalt-900 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-cobalt-600 dark:bg-blue-500 dark:hover:bg-blue-600"
+              >
+                {loadingMore ? (
+                  <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/60 border-t-white" />
+                ) : (
+                  <ChevronRight className="h-4 w-4" />
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {status === "loading" ? (
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:grid-rows-2">
