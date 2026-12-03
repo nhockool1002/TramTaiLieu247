@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { Eye, FileSpreadsheet, FileText, Presentation, Sparkles } from "lucide-react";
 import type { DocumentFormat, TramDocument } from "@/lib/documents";
+import { DOCUMENT_COVER_FILES } from "@/lib/document-covers";
 
 type PatternKind = "stripes" | "dots" | "grid" | "blobs";
 type IconShape = "squircle" | "circle";
@@ -12,10 +14,9 @@ interface ThumbVariant {
   iconShape: IconShape;
 }
 
-// A handful of curated looks per format (not one fixed color) so a page full
-// of same-format cards (e.g. a whole carousel of PDFs) doesn't read as a wall
-// of identical colored boxes. Picked deterministically per document (below),
-// so the same document always renders the same look across renders/pages.
+// Last-resort look per format (used only if DOCUMENT_COVER_FILES is ever
+// empty) — a handful of curated gradient/pattern/icon-shape combos so even
+// this fallback-of-a-fallback isn't one flat repeated color.
 const FORMAT_VARIANTS: Record<DocumentFormat, { icon: typeof FileText; variants: ThumbVariant[] }> = {
   PDF: {
     icon: FileText,
@@ -75,14 +76,14 @@ const PATTERN_STYLE: Record<PatternKind, React.CSSProperties> = {
   },
 };
 
-// Simple deterministic string hash (djb2-ish) — same document always picks
-// the same variant, different documents spread across the palette.
-function pickVariant<T>(seed: string, variants: T[]): T {
+// Simple deterministic string hash (djb2-ish) — the same document always
+// picks the same cover/variant, different documents spread across the pool.
+function hashString(s: string): number {
   let h = 5381;
-  for (let i = 0; i < seed.length; i++) {
-    h = (h * 33 + seed.charCodeAt(i)) | 0;
+  for (let i = 0; i < s.length; i++) {
+    h = (h * 33 + s.charCodeAt(i)) | 0;
   }
-  return variants[Math.abs(h) % variants.length];
+  return Math.abs(h);
 }
 
 const SIZES = {
@@ -92,6 +93,7 @@ const SIZES = {
     ring: "h-11 w-9",
     icon: "h-5 w-5",
     sparkle: "right-2.5 top-2.5 h-3.5 w-3.5",
+    sizes: "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw",
   },
   lg: {
     box: "h-72 sm:h-80",
@@ -99,28 +101,49 @@ const SIZES = {
     ring: "h-24 w-20",
     icon: "h-10 w-10",
     sparkle: "right-6 top-6 h-5 w-5",
+    sizes: "(max-width: 640px) 100vw, 768px",
   },
 };
 
-// Most documents don't have cover_image_url set yet, so this placeholder
-// (icon + format-colored gradient + decorative pattern, no real page content)
-// is what renders in that case — it exists to give every card/hero a varied,
-// consistent visual anchor instead of a blank/text-only box or a monotonous
-// single flat color repeated across every card of the same format.
+// Most documents don't have a real cover_image_url yet. Rather than show a
+// flat placeholder box, each such document deterministically gets one of the
+// 309 generic "desk / documents / study" stock photos in
+// public/document-covers (see src/lib/document-covers.ts) — same document
+// always renders the same photo, different documents spread across the pool
+// so a page full of cards doesn't look repetitive. The gradient/pattern
+// treatment below only kicks in if that pool were ever empty.
 export function DocumentThumbnail({ doc, size = "sm" }: { doc: TramDocument; size?: "sm" | "lg" }) {
   const s = SIZES[size];
+  const seed = doc.id || doc.slug || doc.title;
 
-  if (doc.coverImageUrl) {
+  const stockCover =
+    DOCUMENT_COVER_FILES.length > 0
+      ? `/document-covers/${DOCUMENT_COVER_FILES[hashString(seed) % DOCUMENT_COVER_FILES.length]}`
+      : undefined;
+  const isRealCover = Boolean(doc.coverImageUrl);
+  const imageUrl = doc.coverImageUrl ?? stockCover;
+
+  if (imageUrl) {
     return (
       <div
         className={`group/thumb relative ${s.box} w-full overflow-hidden ${s.rounded} border border-slate-200 shadow-sm dark:border-slate-800`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- R2-hosted, domain not known ahead of time */}
-        <img
-          src={doc.coverImageUrl}
-          alt={doc.title}
-          className="h-full w-full object-cover transition duration-500 group-hover/thumb:scale-105"
-        />
+        {isRealCover ? (
+          // eslint-disable-next-line @next/next/no-img-element -- R2-hosted, domain not known ahead of time
+          <img
+            src={imageUrl}
+            alt={doc.title}
+            className="h-full w-full object-cover transition duration-500 group-hover/thumb:scale-105"
+          />
+        ) : (
+          <Image
+            src={imageUrl}
+            alt={doc.title}
+            fill
+            sizes={s.sizes}
+            className="object-cover transition duration-500 group-hover/thumb:scale-105"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/10 to-transparent" />
         {size === "lg" && (
           <>
@@ -129,7 +152,7 @@ export function DocumentThumbnail({ doc, size = "sm" }: { doc: TramDocument; siz
             </div>
             <div className="absolute bottom-4 left-4 right-4 flex items-center gap-1.5 text-xs font-medium text-white/90">
               <Eye className="h-3.5 w-3.5" />
-              Xem trước tài liệu
+              {isRealCover ? "Xem trước tài liệu" : "Chưa có ảnh xem trước"}
             </div>
           </>
         )}
@@ -137,10 +160,9 @@ export function DocumentThumbnail({ doc, size = "sm" }: { doc: TramDocument; siz
     );
   }
 
-  const seed = doc.id || doc.slug || doc.title;
   const formatMeta = doc.format ? FORMAT_VARIANTS[doc.format] : undefined;
   const Icon = formatMeta?.icon ?? FileText;
-  const variant = formatMeta ? pickVariant(seed, formatMeta.variants) : undefined;
+  const variant = formatMeta ? formatMeta.variants[hashString(seed) % formatMeta.variants.length] : undefined;
   const gradient = variant?.gradient ?? "from-slate-400 to-slate-500";
   const iconShape = variant?.iconShape === "circle" ? "rounded-full" : "rounded-2xl";
 
