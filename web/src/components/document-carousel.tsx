@@ -113,7 +113,7 @@ export function DocumentCarousel({
           {Array.from({ length: PAGE_SIZE }).map((_, i) => (
             <div
               key={i}
-              className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800/60"
+              className="h-56 animate-pulse rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800/60"
             />
           ))}
         </div>
@@ -122,7 +122,10 @@ export function DocumentCarousel({
       ) : visible.length === 0 ? (
         <p className="py-8 text-center text-sm text-slate-400">{emptyMessage}</p>
       ) : (
-        <div className="relative grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:grid-rows-2">
+        <div
+          key={pageIndex}
+          className="animate-fade-in relative grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5 lg:grid-rows-2"
+        >
           {visible.map((doc) => (
             <DocumentCard key={doc.id} doc={doc} />
           ))}
