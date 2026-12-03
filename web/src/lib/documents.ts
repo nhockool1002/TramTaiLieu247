@@ -26,8 +26,13 @@ export const formats: DocumentFormat[] = KNOWN_FORMATS;
 // from the live API). This normalizer fills in safe fallbacks for anything
 // absent instead of crashing the UI on an unexpected/partial payload.
 export function normalizeDocument(raw: Record<string, unknown>): TramDocument {
-  const format = typeof raw.format === "string" && KNOWN_FORMATS.includes(raw.format as DocumentFormat)
-    ? (raw.format as DocumentFormat)
+  // SEARCH_DOCUMENTS returns "format"; GET_DOCUMENT_DETAIL returns the same
+  // value under "file_format" instead — accept either so the detail page's
+  // format badge/JSON-LD don't silently go blank depending on which endpoint
+  // supplied the data.
+  const rawFormat = raw.format ?? raw.file_format;
+  const format = typeof rawFormat === "string" && KNOWN_FORMATS.includes(rawFormat as DocumentFormat)
+    ? (rawFormat as DocumentFormat)
     : undefined;
 
   const toc = Array.isArray(raw.toc) ? raw.toc.filter((x): x is string => typeof x === "string") : undefined;
@@ -54,6 +59,17 @@ export function normalizeDocument(raw: Record<string, unknown>): TramDocument {
     status: typeof raw.status === "string" ? raw.status : undefined,
     uploaderId: typeof raw.uploader_id === "string" ? raw.uploader_id : undefined,
   };
+}
+
+const MIME_TYPES: Record<DocumentFormat, string> = {
+  PDF: "application/pdf",
+  DOCX: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  XLSX: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  PPTX: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+};
+
+export function mimeTypeForFormat(format?: DocumentFormat) {
+  return format ? MIME_TYPES[format] : undefined;
 }
 
 export function formatBadgeClass(format?: DocumentFormat) {
