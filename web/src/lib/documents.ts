@@ -7,6 +7,7 @@ export interface TramDocument {
   slug: string;
   title: string;
   category?: string;
+  subject?: string;
   format?: DocumentFormat;
   size?: string;
   pages?: string;
@@ -42,6 +43,7 @@ export function normalizeDocument(raw: Record<string, unknown>): TramDocument {
     slug: String(raw.slug ?? raw.id ?? ""),
     title: typeof raw.title === "string" ? raw.title : "Tài liệu chưa đặt tên",
     category: typeof raw.category === "string" ? raw.category : undefined,
+    subject: typeof raw.subject === "string" ? raw.subject : undefined,
     format,
     size: typeof raw.size === "string" ? raw.size : undefined,
     pages: typeof raw.pages === "string" ? raw.pages : undefined,

@@ -1,8 +1,25 @@
 // Generated from public/document-covers/subject-manifest.json — per-subject
 // stock photo pools (Pexels, free commercial-use license), themed to match
 // each taxonomy subject (e.g. Hóa học -> chemistry imagery, Tiếng Nhật ->
-// Japanese-learning imagery). Not yet wired into DocumentThumbnail; kept
-// alongside DOCUMENT_COVER_FILES (the generic 309-photo fallback pool).
+// Japanese-learning imagery). Used by DocumentThumbnail when a document's
+// subject matches one of these slugs; falls back to the generic
+// DOCUMENT_COVER_FILES pool (document-covers.ts) otherwise.
+
+// Converts a taxonomy subject name (e.g. "Lập trình & CNTT") to its folder
+// slug (e.g. "lap-trinh-cntt") — same normalization used to generate the
+// public/document-covers/<slug>/ directory names.
+export function slugifySubject(name: string): string {
+  const noDiacritics = name
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "");
+  return noDiacritics
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export const SUBJECT_COVER_FILES: Record<string, readonly string[]> = {
   "dao-duc": [
     "cover-10643470.jpg",

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Eye, FileSpreadsheet, FileText, Presentation, Sparkles } from "lucide-react";
 import type { DocumentFormat, TramDocument } from "@/lib/documents";
 import { DOCUMENT_COVER_FILES } from "@/lib/document-covers";
+import { SUBJECT_COVER_FILES, slugifySubject } from "@/lib/subject-document-covers";
 
 type PatternKind = "stripes" | "dots" | "grid" | "blobs";
 type IconShape = "squircle" | "circle";
@@ -106,20 +107,27 @@ const SIZES = {
 };
 
 // Most documents don't have a real cover_image_url yet. Rather than show a
-// flat placeholder box, each such document deterministically gets one of the
-// 309 generic "desk / documents / study" stock photos in
-// public/document-covers (see src/lib/document-covers.ts) — same document
-// always renders the same photo, different documents spread across the pool
-// so a page full of cards doesn't look repetitive. The gradient/pattern
-// treatment below only kicks in if that pool were ever empty.
+// flat placeholder box, each such document deterministically gets a stock
+// photo themed to its subject when one of the 22 per-subject pools matches
+// (see src/lib/subject-document-covers.ts — e.g. Hóa học gets chemistry
+// imagery), falling back to the generic 309 "desk / documents / study" pool
+// in public/document-covers (src/lib/document-covers.ts) otherwise. Same
+// document always renders the same photo, different documents spread across
+// the pool so a page full of cards doesn't look repetitive. The
+// gradient/pattern treatment below only kicks in if no pool is available.
 export function DocumentThumbnail({ doc, size = "sm" }: { doc: TramDocument; size?: "sm" | "lg" }) {
   const s = SIZES[size];
   const seed = doc.id || doc.slug || doc.title;
 
-  const stockCover =
-    DOCUMENT_COVER_FILES.length > 0
-      ? `/document-covers/${DOCUMENT_COVER_FILES[hashString(seed) % DOCUMENT_COVER_FILES.length]}`
-      : undefined;
+  const subjectSlug = doc.subject ? slugifySubject(doc.subject) : undefined;
+  const subjectPool = subjectSlug ? SUBJECT_COVER_FILES[subjectSlug] : undefined;
+
+  let stockCover: string | undefined;
+  if (subjectPool && subjectPool.length > 0) {
+    stockCover = `/document-covers/${subjectSlug}/${subjectPool[hashString(seed) % subjectPool.length]}`;
+  } else if (DOCUMENT_COVER_FILES.length > 0) {
+    stockCover = `/document-covers/${DOCUMENT_COVER_FILES[hashString(seed) % DOCUMENT_COVER_FILES.length]}`;
+  }
   const isRealCover = Boolean(doc.coverImageUrl);
   const imageUrl = doc.coverImageUrl ?? stockCover;
 
